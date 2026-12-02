@@ -23,7 +23,7 @@ SITE = {
 }
 OUT = "site"
 TODAY = datetime.date.today().isoformat()
-PAGES_UPDATED = "2026-11-26"  # bump when service/static page content changes (used in sitemap + schema)
+PAGES_UPDATED = "2026-12-02"  # bump when service/static page content changes (used in sitemap + schema)
 
 NAV = [("/soc-2-compliance/", "SOC 2"), ("/ai-governance/", "AI Governance"),
        ("/iso-42001/", "ISO 42001"), ("/soc-2-for-ai-companies/", "SOC 2 for AI"),
@@ -178,6 +178,38 @@ def aside(extra=""):
 PAGES = {}
 
 # ---------------- HOME ----------------
+AUTOPILOT_HTML = """<section class="sbx-ap" id="autopilot" aria-labelledby="ap-title"><div class="wrap">
+<div class="ap-head">
+<span class="eyebrow" style="justify-self:start">Secblox platform <span class="ap-soon">Early access</span></span>
+<h2 id="ap-title">SOC 2 that <em>closes itself</em>.</h2>
+<p class="lead" style="margin:6px 0 18px">We're building the Secblox platform: AI agents collect the evidence, re-test your fixes and close controls on their own. Your team signs only what an auditor needs a person to sign. Every agent action is logged with its source and can be undone.</p>
+<div class="cta-row"><a class="btn btn-primary" href="BOOKING" target="_blank" rel="noopener">Request early access</a><button class="btn btn-ghost" type="button" data-ap-replay style="background:none;cursor:pointer;font-family:inherit">Watch it again</button></div>
+</div>
+<div class="stage" role="img" aria-label="Animated sample run: Secblox agents close SOC 2 controls and readiness rises from 57 to 71 percent">
+<div class="bar"><b>Readiness · SOC 2</b><span class="live"><span class="dot" data-ap-dot></span><span data-ap-status>Sample run</span></span></div>
+<div class="ap-grid">
+<div class="ap-card">
+<div class="ring" data-ap-ring><div><b data-ap-pct>57%</b><small>audit ready</small></div></div>
+<div class="stats">
+<div class="stat"><small>Closed by agent</small><b data-ap-closed>0</b></div>
+<div class="stat"><small>Evidence collected</small><b data-ap-ev>0</b></div>
+<div class="stat"><small>Hours saved</small><b data-ap-hrs>~0</b></div>
+<div class="stat"><small>Need a signature</small><b data-ap-sign style="color:#fbbf24">0</b></div>
+</div></div>
+<div class="ap-card">
+<div class="tiles" data-ap-tiles></div>
+<div class="feed" data-ap-feed aria-hidden="true"></div>
+<div class="done" data-ap-done><b>12 controls closed in under 4 minutes</b><p>2 items wait for a person: a policy approval and an access removal.</p></div>
+</div></div></div>
+<div class="grid g4 pillars">
+<div class="card"><h3>Collects evidence</h3><p>Pulls proof from AWS, Google Workspace, Microsoft and your ticketing tools on schedule, and locks it with a hash.</p></div>
+<div class="card"><h3>Closes controls</h3><p>Re-tests every fix and closes the control when its rules pass. No one marks anything by hand.</p></div>
+<div class="card"><h3>You sign what matters</h3><p>Policy approval, risk acceptance, access removal, scope exclusions and auditor release always go to a person.</p></div>
+<div class="card"><h3>Undo and audit trail</h3><p>Every agent action is logged with its source, exportable for your auditor, and reversible for 30 days.</p></div>
+</div>
+<p class="ap-note">Animation shows a sample run with illustrative data. The platform is in early access.</p>
+</div></section>
+<script src="/assets/autopilot.js" defer></script>""".replace("BOOKING", SITE["booking"])
 home_faqs = [
  ("What does Secblox do?", "Secblox is a security and compliance consultancy that takes SaaS and AI companies from zero to a clean SOC 2 report and builds AI governance programs aligned to ISO/IEC 42001, the NIST AI Risk Management Framework and the EU AI Act."),
  ("How long does SOC 2 take?", "Most startups reach SOC 2 Type I readiness in 6–10 weeks. A Type II report adds an observation window, typically 3–6 months for a first report, before the auditor issues the opinion."),
@@ -195,6 +227,8 @@ f'''<section class="hero"><div class="wrap">
 <div class="cta-row"><a class="btn btn-primary" href="{SITE["booking"]}" target="_blank" rel="noopener">Book a free scoping call</a><a class="btn btn-ghost" href="/soc-2-readiness-checklist/">Take the free SOC 2 readiness check →</a></div>
 <div class="trust"><span><b>15+ years</b> in security</span><span><b>AWS · Azure · GCP</b></span><span><b>Platform-agnostic</b> compliance automation</span><span><b>In-house</b> penetration testing</span></div>
 </div></section>
+
+{AUTOPILOT_HTML}
 
 <section><div class="wrap">
 <h2>One program. Two of the questions that close enterprise deals.</h2>
