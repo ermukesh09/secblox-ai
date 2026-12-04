@@ -23,7 +23,7 @@ SITE = {
 }
 OUT = "site"
 TODAY = datetime.date.today().isoformat()
-PAGES_UPDATED = "2026-11-26"  # bump when service/static page content changes (used in sitemap + schema)
+PAGES_UPDATED = "2026-12-04"  # bump when service/static page content changes (used in sitemap + schema)
 
 NAV = [("/soc-2-compliance/", "SOC 2"), ("/ai-governance/", "AI Governance"),
        ("/iso-42001/", "ISO 42001"), ("/soc-2-for-ai-companies/", "SOC 2 for AI"),
@@ -57,7 +57,7 @@ def page(path, title, desc, body, schema=None, crumbs=None, ptype="WebPage", noi
     yr = datetime.date.today().year
     if minimal:
         footer_html = (f'<footer><div class="wrap"><div class="copy" style="border-top:0;padding-top:0"><span>© {yr} Secblox · '
-                       f'<a href="mailto:{SITE["email"]}">{SITE["email"]}</a></span><span><a href="/privacy-policy/">Privacy Policy</a> · '
+                       f'<a href="mailto:{SITE["email"]}">{SITE["email"]}</a></span><span><a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms-of-service/">Terms</a> · '
                        f'<a href="{SITE["linkedin"]}" rel="noopener">LinkedIn</a></span></div></div></footer>')
     else:
         footer_html = f'''<footer><div class="wrap">
@@ -65,7 +65,7 @@ def page(path, title, desc, body, schema=None, crumbs=None, ptype="WebPage", noi
 <div><a class="logo" href="/">{LOGO_SVG}<span class="wordmark">Secblox</span></a><p style="margin-top:14px;max-width:340px">SOC 2 and AI governance for SaaS and AI companies. Practitioner-led readiness, implementation and audit support.</p></div>
 <div><h3 class="fh">Services</h3><ul><li><a href="/soc-2-compliance/">SOC 2 Compliance</a></li><li><a href="/soc-2-readiness-checklist/">Free SOC 2 Readiness Check</a></li><li><a href="/ai-governance/">AI Governance</a></li><li><a href="/iso-42001/">ISO 42001 Readiness</a></li><li><a href="/soc-2-for-ai-companies/">SOC 2 for AI Companies</a></li><li><a href="/services/penetration-testing/">Penetration Testing</a></li><li><a href="/services/cloud-security-assessment/">Cloud Security Assessment</a></li></ul></div>
 <div><h3 class="fh">Frameworks</h3><ul><li><a href="/ai-governance/#nist-ai-rmf">NIST AI RMF</a></li><li><a href="/ai-governance/#eu-ai-act">EU AI Act</a></li><li><a href="/iso-42001/">ISO/IEC 42001</a></li><li><a href="/soc-2-compliance/#trust-services-criteria">SOC 2 TSC</a></li></ul></div>
-<div><h3 class="fh">Company</h3><ul><li><a href="/mukesh-bhakar/">About Mukesh Bhakar</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="mailto:{SITE["email"]}">{SITE["email"]}</a></li><li><a href="{SITE["linkedin"]}" rel="noopener">LinkedIn</a></li><li><a href="https://clutch.co/profile/secblox" rel="noopener">Secblox on Clutch</a></li></ul></div>
+<div><h3 class="fh">Company</h3><ul><li><a href="/mukesh-bhakar/">About Mukesh Bhakar</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/terms-of-service/">Terms of Service</a></li><li><a href="mailto:{SITE["email"]}">{SITE["email"]}</a></li><li><a href="{SITE["linkedin"]}" rel="noopener">LinkedIn</a></li><li><a href="https://clutch.co/profile/secblox" rel="noopener">Secblox on Clutch</a></li></ul></div>
 </div>
 <div class="copy"><span>© {yr} Secblox. All rights reserved.</span><span>SOC 2 · ISO/IEC 42001 · NIST AI RMF · EU AI Act</span></div>
 </div></footer>'''
@@ -823,6 +823,30 @@ PAGES["/privacy-policy/"] = page("/privacy-policy/", "Privacy Policy | Secblox",
 <h2>Your rights</h2><p>You can ask us to access, correct or delete personal information we hold about you by emailing <a href="mailto:{SITE["email"]}">{SITE["email"]}</a>.</p>
 </div></section>''', crumbs=[("/privacy-policy/", "Privacy Policy")])
 
+# ---------------- TERMS OF SERVICE ----------------
+TERMS_UPDATED = "4 December 2026"
+PAGES["/terms-of-service/"] = page("/terms-of-service/", "Terms of Service | Secblox",
+ "The terms that apply when you use the Secblox website, free SOC 2 readiness checklist, guides and booking calendar, and how client engagements are governed.",
+ f'''<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}<h1>Terms of Service</h1><p class="lead">Last updated: {TERMS_UPDATED}</p></div></div>
+<section><div class="wrap prose">
+<p>These terms apply to your use of secblox.io (the "site"), including our guides, the free SOC 2 readiness checklist and our booking calendar. By using the site you agree to them. If you do not agree, please do not use the site.</p>
+<h2>Who we are</h2><p>The site is operated by Secblox LLP ("Secblox", "we", "us"), CASA 10, Vaishali Nagar, Jaipur, Rajasthan, India. Contact: <a href="mailto:{SITE["email"]}">{SITE["email"]}</a>.</p>
+<h2>Information on this site is general guidance</h2><p>Our guides, checklists, templates and other content are general information about security and compliance. They are not legal advice and not professional advice for your specific situation. Frameworks, regulations and audit practice change, so content may become out of date. Please speak to us, your auditor or your legal counsel before relying on it for a decision.</p>
+<h2>SOC 2 reports and certifications</h2><p>Secblox prepares companies for audits and certifications and supports them during the audit. We do not issue SOC 2 reports — only licensed CPA firms can perform SOC 2 examinations and issue reports. Likewise, ISO/IEC 42001 certificates are issued by accredited certification bodies, not by Secblox. We cannot guarantee any audit or certification outcome.</p>
+<h2>Free SOC 2 readiness checklist</h2><p>The checklist is a self-assessment that gives an indicative score based only on your answers. It is not an audit, an attestation or a statement that you meet any standard. Your answers stay in your browser; the email address you enter is handled as described in our <a href="/privacy-policy/">Privacy Policy</a>.</p>
+<h2>Client engagements</h2><p>Consulting, implementation, penetration testing and assessment work is provided only under a separate written agreement or statement of work signed with Secblox. That agreement sets the scope, fees, confidentiality, data handling and liability terms for the engagement and takes precedence over these terms. Booking a call does not create a client relationship or any obligation for either side.</p>
+<h2>Penetration testing and security testing</h2><p>We only test systems under a signed agreement with written authorisation from the system owner. Nothing on this site permits anyone to test systems they do not own or are not authorised to test.</p>
+<h2>Acceptable use</h2><p>You agree not to misuse the site, including by attempting to gain unauthorised access to it or its hosting, interfering with its operation, scraping it in a way that places an unreasonable load on it, submitting false information through our forms, or using it for anything unlawful. If you believe you have found a security issue on the site, please report it to <a href="mailto:{SITE["email"]}">{SITE["email"]}</a>.</p>
+<h2>Intellectual property</h2><p>The site content, including text, graphics, the Secblox name and logo, is owned by Secblox unless stated otherwise. You may read, share links to and quote short extracts from our content with attribution and a link to the source page. You may not republish whole pages or guides, or use our name or logo in a way that suggests endorsement, without our written permission. Framework and standard names belong to their respective owners.</p>
+<h2>Third-party services and links</h2><p>The site uses third-party services such as Cal.com for booking, Brevo for email and Google for analytics and advertising measurement, and links to external websites such as official framework publishers. Those services and sites are run under their own terms and privacy policies, and we are not responsible for their content or availability.</p>
+<h2>No warranty</h2><p>The site and its content are provided "as is" and "as available". To the extent permitted by law, we make no warranties about the site's accuracy, completeness, availability or fitness for a particular purpose.</p>
+<h2>Limitation of liability</h2><p>To the extent permitted by law, Secblox is not liable for any indirect, incidental or consequential loss, or for loss of profit, revenue, data or business, arising from your use of the site or reliance on its content. Nothing in these terms limits liability that cannot be limited by law. Liability for client work is governed by the relevant client agreement.</p>
+<h2>Privacy</h2><p>How we handle personal information is explained in our <a href="/privacy-policy/">Privacy Policy</a>.</p>
+<h2>Changes to these terms</h2><p>We may update these terms from time to time. The date at the top of this page shows when they were last changed. Continuing to use the site after a change means you accept the updated terms.</p>
+<h2>Governing law</h2><p>These terms are governed by the laws of India, and the courts at Jaipur, Rajasthan have jurisdiction over any dispute arising from them, unless a client agreement says otherwise.</p>
+<h2>Contact</h2><p>Questions about these terms: <a href="mailto:{SITE["email"]}">{SITE["email"]}</a>.</p>
+</div></section>''', crumbs=[("/terms-of-service/", "Terms of Service")])
+
 # ---------------- AD LANDING PAGES (noindex; not in sitemap, llms.txt or IndexNow) ----------------
 def landing(path, title, desc, eyebrow, h1, lead, gets, steps, why, faqs):
     gets_html = "".join(f'<div class="card"><h3>{esc(t)}</h3><p>{esc(d)}</p></div>' for t, d in gets)
@@ -1034,12 +1058,12 @@ def build():
              f"Contact: {SITE['email']}. Book a call: {SITE['booking']}. LinkedIn: {SITE['linkedin']}", "", "## Services", ""]
     post_urls = {p["url"] for p in POSTS}
     for u, h in PAGES.items():
-        if u in post_urls or u in ("/blog/", "/privacy-policy/"): continue
+        if u in post_urls or u in ("/blog/", "/privacy-policy/", "/terms-of-service/"): continue
         t, dsc = meta_of(h); lines.append(f"- [{t}]({SITE['domain']}{u}): {dsc}")
     lines += ["", "## Guides", ""]
     lines += [f"- [{p['title']}]({SITE['domain']}{p['url']}): {p['desc']} Markdown: {SITE['domain']}{p['url'].rstrip('/')}.md" for p in POSTS]
     lines += ["", "## Optional", "", f"- [Full text of all guides]({SITE['domain']}/llms-full.txt)",
-              f"- [Blog index]({SITE['domain']}/blog/)", f"- [RSS feed]({SITE['domain']}/feed.xml)", f"- [Privacy policy]({SITE['domain']}/privacy-policy/)"]
+              f"- [Blog index]({SITE['domain']}/blog/)", f"- [RSS feed]({SITE['domain']}/feed.xml)", f"- [Privacy policy]({SITE['domain']}/privacy-policy/)", f"- [Terms of service]({SITE['domain']}/terms-of-service/)"]
     open(f"{OUT}/llms.txt", "w").write("\n".join(lines) + "\n")
     # Safety check: fail the build if any template placeholder leaked into the output
     import glob as _g
