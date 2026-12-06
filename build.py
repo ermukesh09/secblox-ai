@@ -530,11 +530,11 @@ aipt_faqs = [
  ("How often should we test our AI features?", "At least once a year, and again after a big change: a new model, a new tool or agent permission, a new data source for retrieval, or a major prompt rewrite. A short automated check on each release helps between full tests."),
  ("What is the difference between AI penetration testing and AI red teaming?", "The terms overlap. AI red teaming usually means open-ended adversarial testing of how a model or system behaves. AI penetration testing is scoped to your product and focuses on security impact: data leaks, misuse of tools and attacks on connected systems. Our tests use red-team techniques such as jailbreaks, and every finding comes with a fix."),
  ("Does it matter which model or AI provider we use?", "No. We test your application: the prompts, retrieval, tools and permissions you have built around the model. The same attacks apply whether you call a hosted model API or run an open-source model."),
- ("How long does an AI penetration test take, and what does it cost?", "For a single AI feature, one to three weeks from the start of testing to the report, plus a few days for the retest. Larger scopes with several models, data sources or agents take longer. Pricing is a fixed fee, quoted after a free 30-minute scoping call and based on what is in scope."),
+ ("How long does an AI penetration test take, and what does it cost?", "For a single AI feature, one to three weeks from the start of testing to the report, plus a few days for the retest. Larger scopes with several models, data sources or agents take longer. It is included at no extra cost when Secblox runs your SOC 2 or AI governance work. A standalone AI pen test starts from $1,000, quoted as a fixed fee after a free 30-minute scoping call, based on how many AI features, data sources and agent tools are in scope."),
 ]
 fh, fs = faq_block(aipt_faqs)
 AIPT_DESC = "AI and LLM penetration testing for SaaS and AI products: prompt injection, jailbreaks, RAG data leakage and agent tool abuse, mapped to the OWASP LLM Top 10."
-PAGES["/services/ai-penetration-testing/"] = page("/services/ai-penetration-testing/", "AI & LLM Penetration Testing for SaaS Products | Secblox",
+PAGES["/services/ai-penetration-testing/"] = page("/services/ai-penetration-testing/", "AI and LLM Penetration Testing for SaaS Products | Secblox",
  AIPT_DESC,
 f'''<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}<span class="eyebrow">Chatbots · AI agents · RAG · LLM features</span><h1>AI and LLM penetration testing for <em>SaaS products</em>.</h1>
 <p class="lead">Hands-on testing of your chatbots, AI agents and LLM features, performed in-house by our principal consultant. Findings mapped to the OWASP Top 10 for LLM Applications, with practical fixes and a retest.</p>
@@ -543,6 +543,7 @@ f'''<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}<span class="eyebrow"
 <p><strong>AI penetration testing is a hands-on security test of a product's AI features, such as chatbots, AI agents and LLM-powered workflows, in which a tester attacks them the way a real adversary would. It shows whether an attacker can make the AI ignore its instructions, leak data, misuse its tools or send harmful output into other systems.</strong></p>
 <p>If your product has a chat assistant, an agent that takes actions, or search that answers from your documents, it has an attack surface that a normal pen test does not cover. Enterprise buyers know this, and their security reviews now ask how your AI features were tested.</p>
 <h2>What does AI penetration testing cover?</h2>
+<p><img src="/assets/blog/ai-pen-test-attack-surface.webp" width="1200" height="900" loading="lazy" alt="AI penetration testing attack surface: user chat input, documents and RAG, hidden instructions, agent tools, other customers' data and output systems, each mapped to the OWASP Top 10 for LLM Applications 2026"></p>
 <h3>Prompt injection (direct and indirect)</h3>
 <p>Direct injection is a user typing instructions that override yours. Indirect injection hides those instructions in content the AI reads, such as a web page, a PDF, an email, a support ticket or a tool response. We test every input your AI reads, not only the chat box. <em>OWASP: LLM01:2026 Prompt Injection.</em></p>
 <h3>Jailbreaks</h3>
@@ -588,6 +589,16 @@ f'''<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}<span class="eyebrow"
 <tr><th>Fix</th><td>Enforce the tenant filter in the search service, not in the prompt. Treat ticket content as untrusted data, and limit the assistant's search tool to the current customer's records.</td></tr>
 <tr><th>Retest result</th><td>Fixed. Cross-tenant results were no longer returned.</td></tr>
 </tbody></table>
+<h2>How much does AI penetration testing cost?</h2>
+<table><thead><tr><th>Option</th><th>Price</th><th>What is included</th></tr></thead><tbody>
+<tr><td>With Secblox SOC 2 or AI governance work</td><td>Included, no extra cost</td><td>AI pen test of the agreed features, report, OWASP and SOC 2 mapping, and retest</td></tr>
+<tr><td>Standalone AI pen test</td><td>From $1,000, depending on scope</td><td>The same test, report and retest, for teams working with another advisor</td></tr>
+<tr><td>Add web app, API and cloud testing</td><td>Quoted together</td><td>One test window and one report. See <a href="/services/penetration-testing/">SOC 2 penetration testing</a>.</td></tr>
+</tbody></table>
+<p>The price depends on how many AI features, models, data sources and agent tools are in scope. Every quote is a fixed fee agreed before testing starts.</p>
+<h2>In practice</h2>
+<p>We do the testing ourselves. Our principal consultant runs every AI test in-house, alongside the web app, API and cloud testing he already does for SaaS companies going through SOC 2, so AI findings and normal findings land in one report with one retest.</p>
+<p>That matters because most AI issues are not only AI issues. A prompt injection becomes a data leak when the search tool behind it has no tenant filter, and it becomes a real incident when an agent has write access it doesn't need. Testing the AI layer and the app around it together is how those chains show up. Every finding is mapped to the OWASP list and to SOC 2, and the retest is part of the price. His ongoing study of AI security, risk and governance, including MITRE ATLAS and the NIST AI RMF, feeds the test cases.</p>
 <h2>How does this fit SOC 2 and AI governance?</h2>
 <p>Every finding is mapped to the SOC 2 criteria it affects, so the test feeds your audit evidence. The same results support the testing and monitoring steps of an <a href="/ai-governance/">AI governance program</a> and <a href="/iso-42001/">ISO 42001 readiness</a>. Need web, API or cloud testing as well? See our <a href="/services/penetration-testing/">penetration testing service</a>.</p>
 <h2>AI security guides</h2>
