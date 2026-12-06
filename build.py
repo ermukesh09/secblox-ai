@@ -23,7 +23,7 @@ SITE = {
 }
 OUT = "site"
 TODAY = datetime.date.today().isoformat()
-PAGES_UPDATED = "2026-12-06"  # bump when service/static page content changes (used in sitemap + schema)
+PAGES_UPDATED = "2026-12-07"  # bump when service/static page content changes (used in sitemap + schema)
 
 NAV = [("/soc-2-compliance/", "SOC 2"), ("/ai-governance/", "AI Governance"),
        ("/iso-42001/", "ISO 42001"), ("/soc-2-for-ai-companies/", "SOC 2 for AI"),
@@ -168,11 +168,13 @@ def cta(h="Ready to get audit-ready — and AI-ready?", p="Book a free 30-minute
     return f'''<section><div class="wrap"><div class="cta-band"><h2>{h}</h2><p>{p}</p>
 <div class="cta-row" style="justify-content:center"><a class="btn btn-primary" href="{SITE["booking"]}" target="_blank" rel="noopener">Book a free scoping call</a><a class="btn btn-ghost" href="/soc-2-for-ai-companies/">SOC 2 for AI companies →</a></div></div></div></section>'''
 
-def aside(extra=""):
+ASIDE_SCOPING = "30 minutes. Your gaps, a realistic timeline and a tooling budget that fits."
+ASIDE_RELATED = '<a href="/soc-2-compliance/">SOC 2 compliance</a><br><a href="/ai-governance/">AI governance</a><br><a href="/iso-42001/">ISO 42001 readiness</a><br><a href="/soc-2-for-ai-companies/">SOC 2 for AI companies</a>'
+def aside(extra="", scoping=ASIDE_SCOPING, related=ASIDE_RELATED):
     return f'''<aside class="aside">
-<div class="card"><h3>Free scoping call</h3><p>30 minutes. Your gaps, a realistic timeline and a tooling budget that fits.</p><a class="btn btn-primary" style="margin-top:16px" href="/contact/">Book now</a></div>
+<div class="card"><h3>Free scoping call</h3><p>{scoping}</p><a class="btn btn-primary" style="margin-top:16px" href="/contact/">Book now</a></div>
 {extra}
-<div class="card"><h3>Related</h3><p><a href="/soc-2-compliance/">SOC 2 compliance</a><br><a href="/ai-governance/">AI governance</a><br><a href="/iso-42001/">ISO 42001 readiness</a><br><a href="/soc-2-for-ai-companies/">SOC 2 for AI companies</a></p></div>
+<div class="card"><h3>Related</h3><p>{related}</p></div>
 </aside>'''
 
 PAGES = {}
@@ -439,23 +441,86 @@ f'''<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}<span class="eyebrow"
  crumbs=[("/soc-2-for-ai-companies/", "SOC 2 for AI Companies")])
 
 # ---------------- PEN TEST ----------------
-PAGES["/services/penetration-testing/"] = page("/services/penetration-testing/", "Penetration Testing for SaaS & LLM Apps | Secblox",
- "In-house web application, API, cloud and LLM penetration testing for SaaS and AI companies. Findings mapped to SOC 2 evidence, with retesting included.",
-f'''<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}<span class="eyebrow">Web · API · Cloud · LLM</span><h1>Penetration testing that <em>feeds your SOC 2</em>.</h1>
-<p class="lead">Performed in-house by our principal consultant. Clear findings, practical fixes, retesting, and a report your auditor and customers will accept.</p>
+pt_faqs = [
+ ("Is a penetration test required for SOC 2?", "Not by name. The SOC 2 criteria ask you to evaluate whether your controls work (CC4.1) and to detect vulnerabilities (CC7.1), and the AICPA points of focus list penetration testing as one example of that evaluation. In practice most auditors and enterprise buyers expect an annual pen test of the systems in scope."),
+ ("How much does a SOC 2 penetration test cost with Secblox?", "It is included at no extra cost when Secblox runs your SOC 2 readiness, which starts from $2,500. A standalone test starts from $1,000 and is quoted as a fixed fee after a free 30-minute scoping call, based on how many apps, APIs and cloud accounts are in scope. The CPA firm's audit fee is always separate."),
+ ("Is a pen test that comes free with SOC 2 work good enough for the auditor?", "It is if it is a real test. Check four things: it is a manual test, not only a scan; it covers the systems in your SOC 2 system description; the tester is independent of your engineering team; and the report shows scope, method, risk-rated findings, proof and a retest. Ours meets all four."),
+ ("Will my auditor accept an automated scan instead of a pen test?", "Some auditors accept scans as evidence for vulnerability monitoring under CC7.1, but a scan is not a penetration test. A scan finds known issues; a tester chains them, abuses business logic and checks access between users and tenants. Enterprise security reviews usually ask for a manual test report."),
+ ("When should the pen test happen for a Type 1 or Type 2 report?", "For Type 1, finish the test and fix critical and high findings before the report date. For Type 2, run the test inside the observation window so the report and the fixes fall within the period the auditor tests, then retest."),
+ ("How often do we need a penetration test?", "At least once a year, and again after a major change such as a new product, a new cloud account, a big authentication change or new AI features. A yearly test lines up with a yearly SOC 2 Type 2 renewal."),
+ ("Can we share the pen test report with customers?", "Yes. You get a full technical report for your team and auditor, plus an executive summary and a retest letter written to be shared with customers under NDA during security reviews."),
+ ("Do you test AI and LLM features too?", "Yes, as part of the same engagement or on their own. Prompt injection, RAG data leakage and agent tool misuse are covered on our <a href=\"/services/ai-penetration-testing/\">AI and LLM penetration testing</a> page."),
+]
+fh, fs = faq_block(pt_faqs)
+PT_DESC = "SOC 2 penetration testing for SaaS: manual web app, API and cloud tests, auditor-ready report and retest. Included with Secblox SOC 2; standalone from $1,000."
+PAGES["/services/penetration-testing/"] = page("/services/penetration-testing/", "SOC 2 Penetration Testing for SaaS (2026) | Secblox",
+ PT_DESC,
+f'''<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}<span class="eyebrow">Web app · API · Cloud · SOC 2 evidence</span><h1>SOC 2 penetration testing for <em>SaaS companies</em>.</h1>
+<p class="lead">Manual web app, API and cloud testing, performed in-house by our principal consultant. Scoped to your SOC 2 system, with a report your auditor and customers will accept and a retest of every fix.</p>
 <div class="cta-row"><a class="btn btn-primary" href="{SITE["booking"]}" target="_blank" rel="noopener">Request a pen test quote</a></div></div></div>
 <section><div class="wrap layout"><article class="prose">
-<h2>What we test</h2>
-<ul><li><strong>Web applications</strong> — authentication, authorization, session handling, injection and business-logic flaws (OWASP Top 10).</li>
-<li><strong>APIs</strong> — REST and GraphQL, broken object-level authorization, rate limiting and data exposure (OWASP API Top 10).</li>
-<li><strong>Cloud</strong> — AWS, Azure and GCP misconfigurations, IAM privilege escalation, exposed storage and network paths.</li>
-<li><strong>LLM & AI features</strong> — prompt injection, jailbreaks, system-prompt leakage, insecure output handling, data exfiltration via RAG and excessive agency (OWASP Top 10 for LLM Applications). See <a href="/services/ai-penetration-testing/">AI and LLM penetration testing</a> for the full scope.</li></ul>
-<h2>What you get</h2>
-<ul><li>Executive summary and technical report with risk-rated findings</li><li>Reproduction steps and remediation guidance</li><li>Retest of fixed findings and an attestation letter for customers</li></ul>
-<h2>AI and agent security guides</h2>
-<ul><li><a href="/blog/ai-security-assessment/">AI security assessment: scope and process</a></li><li><a href="/blog/agentic-ai-security/">Agentic AI security: the OWASP Top 10 explained</a></li><li><a href="/blog/zero-trust-for-ai-agents/">Zero trust for AI agents</a></li><li><a href="/blog/prompt-injection-controls-soc-2/">Prompt injection controls for SOC 2</a></li></ul>
-</article>{aside()}</div></section>{cta()}''',
- schema=[service_schema("Penetration Testing", "Web, API, cloud and LLM penetration testing.", "/services/penetration-testing/", "Penetration testing")],
+<p><strong>A SOC 2 penetration test is a manual security test of the systems in your SOC 2 scope, usually the production web app, its APIs and the cloud account behind them, in which a tester attacks them the way a real adversary would. The report shows your auditor and enterprise buyers that your controls hold up, and it is included at no extra cost when Secblox runs your SOC 2 readiness; standalone tests start from $1,000.</strong></p>
+<p>Most SaaS teams need a pen test for the same two reasons: the auditor expects one, and every enterprise security questionnaire asks for the latest report. One well-scoped test can serve both, if it covers the right systems and the report has what reviewers look for.</p>
+
+<h2>Does SOC 2 require a penetration test?</h2>
+<p>Not by name. The SOC 2 criteria ask you to check that your controls work (CC4.1) and to find vulnerabilities (CC7.1). The AICPA points of focus under CC4.1 list penetration testing as one example of that kind of separate evaluation. So the criteria don't force a pen test, but most auditors expect one for a SaaS product, and enterprise buyers ask for it whether your auditor does or not.</p>
+<p>The timing depends on your report type. For a <a href="/blog/soc-2-type-1-vs-type-2/">Type 1</a>, finish the test and fix critical and high findings before the report date. For a Type 2, run it inside the observation window and retest, so the auditor sees both the test and the fixes in the period.</p>
+
+<h2>What does a SOC 2 pen test cover?</h2>
+<p>The scope follows your SOC 2 system description: the systems that store or process customer data. A marketing website is usually out of scope; the production app, its APIs and the cloud account it runs in are in.</p>
+<table><thead><tr><th>Area</th><th>What we test</th><th>Reference</th></tr></thead><tbody>
+<tr><td>Web application</td><td>Login, MFA and session handling, access between users and tenants, injection, file upload and business-logic flaws</td><td>OWASP Top 10</td></tr>
+<tr><td>APIs</td><td>REST and GraphQL, broken object-level authorization, mass assignment, rate limiting and excess data in responses</td><td>OWASP API Security Top 10</td></tr>
+<tr><td>Cloud (AWS, Azure, Google Cloud)</td><td>IAM privilege escalation, exposed storage, public network paths, secrets in code and config, logging gaps</td><td>Provider pen test policies and cloud benchmarks</td></tr>
+<tr><td>AI and LLM features</td><td>Prompt injection, RAG data leakage, agent tool misuse, unsafe output</td><td>OWASP Top 10 for LLM Applications; see <a href="/services/ai-penetration-testing/">AI and LLM penetration testing</a></td></tr>
+</tbody></table>
+<p>Cloud testing follows each provider's rules for customer pen testing, and we agree the test window and any no-go areas with you in writing before we start.</p>
+
+<h2>Will your auditor accept the report?</h2>
+<p>Auditors and buyers don't only check that a test happened. They read the report. Here is what separates a report that passes from one that raises questions.</p>
+<table><thead><tr><th>Question reviewers ask</th><th>Weak report</th><th>Secblox report</th></tr></thead><tbody>
+<tr><td>Was it a real test?</td><td>Scanner output with a cover page</td><td>Manual testing, with scans used only as a starting point</td></tr>
+<tr><td>Does it cover the SOC 2 scope?</td><td>One URL, chosen by price</td><td>Scope matched to your SOC 2 system description</td></tr>
+<tr><td>Was the tester independent?</td><td>Your own engineers tested their own code</td><td>Tested by our principal consultant, outside your engineering team</td></tr>
+<tr><td>Can findings be acted on?</td><td>Generic severity labels</td><td>Risk-rated findings with proof, steps to reproduce and a fix</td></tr>
+<tr><td>Were the issues fixed?</td><td>No retest</td><td>Retest of fixed findings and a letter for customers</td></tr>
+</tbody></table>
+<p>This matters most when a pen test comes free with another service. Free is fine when the test is real. Check the five rows above before you rely on any report, ours included.</p>
+
+<h2>How does a pen test with Secblox work?</h2>
+<p><img src="/assets/blog/soc-2-pen-test-flow.webp" width="1200" height="900" loading="lazy" alt="SOC 2 penetration testing in five steps: scope to the SOC 2 boundary, manual testing, report with SOC 2 mapping, fixes by your engineers, and a retest with a letter for customers"></p>
+<ol><li><strong>Scoping call (30 minutes, free).</strong> We map your app, APIs and cloud accounts against your SOC 2 system description and agree what is in scope. A written scope and fixed-fee quote follow.</li>
+<li><strong>Testing.</strong> Hands-on testing of the agreed scope from a normal user's position, a second tenant's position and, where agreed, with read-only cloud access.</li>
+<li><strong>Report and walkthrough.</strong> We take your team through each finding, its risk and the fix.</li>
+<li><strong>Fixes on your timeline.</strong> Your engineers fix findings by severity. The tickets become audit evidence for remediation.</li>
+<li><strong>Retest.</strong> We confirm the fixes work and issue a letter you can share with customers.</li></ol>
+
+<h2>What do you get?</h2>
+<ul><li>An executive summary for leadership and customer security reviews</li>
+<li>A technical report with scope, method, risk-rated findings, proof and steps to reproduce</li>
+<li>Remediation guidance your engineers can act on, not just a severity score</li>
+<li>A mapping of findings to SOC 2 criteria, so the report also works as audit evidence</li>
+<li>A retest of fixed findings and an attestation letter for customers</li></ul>
+
+<h2>How much does a SOC 2 penetration test cost?</h2>
+<table><thead><tr><th>Option</th><th>Price</th><th>What is included</th></tr></thead><tbody>
+<tr><td>With Secblox SOC 2 readiness</td><td>Included, no extra cost</td><td>Pen test of your SOC 2 scope, report, SOC 2 mapping and retest. <a href="/soc-2-compliance/">SOC 2 readiness</a> starts from $2,500.</td></tr>
+<tr><td>Standalone pen test</td><td>From $1,000, depending on scope</td><td>Same test, report and retest, for teams already working with another advisor</td></tr>
+<tr><td>Add cloud security assessment</td><td>From $1,500, depending on scope</td><td>Full configuration review of AWS, Azure or Google Cloud. See <a href="/services/cloud-security-assessment/">cloud security assessment</a>.</td></tr>
+</tbody></table>
+<p>The price depends on how many apps, APIs, user roles and cloud accounts are in scope. Every quote is a fixed fee agreed before testing starts. The CPA firm's SOC 2 audit fee is always separate; Secblox prepares you for the audit and works with the audit firm, but only a licensed CPA firm issues the report. For the full budget picture, see <a href="/blog/soc-2-cost-for-startups/">SOC 2 cost for startups</a>.</p>
+
+<h2>In practice</h2>
+<p>We do the testing ourselves. Our principal consultant runs the test, not a subcontractor, and he is the same person who takes SaaS companies through SOC 2 from readiness to report and through yearly renewals, mostly on AWS. That is why scope rarely goes wrong: the test is built from the system description the auditor will read, so nothing in scope gets missed and nothing out of scope gets paid for.</p>
+<p>Every finding goes into the report already mapped to the SOC 2 criteria it affects, and the retest is part of the price. Teams don't end up with a second bill to prove their fixes work, and the auditor sees the whole cycle: test, fix, retest.</p>
+
+<h2>Penetration testing and SOC 2 guides</h2>
+<ul><li><a href="/blog/soc-2-trust-services-criteria/">SOC 2 trust services criteria explained</a></li><li><a href="/blog/soc-2-audit-process/">The SOC 2 audit process, step by step</a></li><li><a href="/blog/aws-security-assessment/">AWS security assessment: what to check</a></li><li><a href="/blog/ai-security-assessment/">AI security assessment: scope and process</a></li><li><a href="/blog/prompt-injection-controls-soc-2/">Prompt injection controls for SOC 2</a></li></ul>
+
+<h2>Frequently asked questions</h2>
+{fh}
+</article>{aside(scoping="30 minutes. We map your app, APIs and cloud to your SOC 2 scope and send a fixed-fee quote.", related='<a href="/services/ai-penetration-testing/">AI and LLM penetration testing</a><br><a href="/services/cloud-security-assessment/">Cloud security assessment</a><br><a href="/soc-2-compliance/">SOC 2 compliance</a><br><a href="/soc-2-readiness-checklist/">Free SOC 2 readiness check</a>')}</div></section>{cta("Need a pen test for SOC 2 or a customer review?", "Book a free 30-minute scoping call. We'll agree the scope and send a fixed-fee quote. No obligation.")}''',
+ schema=[fs, service_schema("SOC 2 Penetration Testing", PT_DESC, "/services/penetration-testing/", "Penetration testing")],
  crumbs=[("/services/penetration-testing/", "Penetration Testing")])
 
 # ---------------- AI / LLM PEN TEST ----------------
