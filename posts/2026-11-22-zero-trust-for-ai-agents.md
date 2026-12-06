@@ -107,6 +107,6 @@ For high-impact actions, yes: payments, deleting data, sending messages outside 
 
 ### How do we test whether our agent controls work?
 
-Include agents in your penetration testing and red-team exercises: try prompt injection through every input the agent reads, attempt privilege escalation through its tools, and confirm your kill switch actually revokes access. See our [penetration testing service](/services/penetration-testing/).
+Include agents in your penetration testing and red-team exercises: try prompt injection through every input the agent reads, attempt privilege escalation through its tools, and confirm your kill switch actually revokes access. See our [AI and LLM penetration testing service](/services/ai-penetration-testing/).
 
 Related: [agentic AI security and the OWASP Top 10](/blog/agentic-ai-security/), [AI security assessment](/blog/ai-security-assessment/), [AI governance services](/ai-governance/) and [prompt injection controls for SOC 2](/blog/prompt-injection-controls-soc-2/). Want a review of your agent architecture? [Book a free scoping call](/contact/).

@@ -63,7 +63,7 @@ def page(path, title, desc, body, schema=None, crumbs=None, ptype="WebPage", noi
         footer_html = f'''<footer><div class="wrap">
 <div class="foot">
 <div><a class="logo" href="/">{LOGO_SVG}<span class="wordmark">Secblox</span></a><p style="margin-top:14px;max-width:340px">SOC 2 and AI governance for SaaS and AI companies. Practitioner-led readiness, implementation and audit support.</p></div>
-<div><h3 class="fh">Services</h3><ul><li><a href="/soc-2-compliance/">SOC 2 Compliance</a></li><li><a href="/soc-2-readiness-checklist/">Free SOC 2 Readiness Check</a></li><li><a href="/ai-governance/">AI Governance</a></li><li><a href="/iso-42001/">ISO 42001 Readiness</a></li><li><a href="/soc-2-for-ai-companies/">SOC 2 for AI Companies</a></li><li><a href="/services/penetration-testing/">Penetration Testing</a></li><li><a href="/services/cloud-security-assessment/">Cloud Security Assessment</a></li></ul></div>
+<div><h3 class="fh">Services</h3><ul><li><a href="/soc-2-compliance/">SOC 2 Compliance</a></li><li><a href="/soc-2-readiness-checklist/">Free SOC 2 Readiness Check</a></li><li><a href="/ai-governance/">AI Governance</a></li><li><a href="/iso-42001/">ISO 42001 Readiness</a></li><li><a href="/soc-2-for-ai-companies/">SOC 2 for AI Companies</a></li><li><a href="/services/penetration-testing/">Penetration Testing</a></li><li><a href="/services/ai-penetration-testing/">AI &amp; LLM Penetration Testing</a></li><li><a href="/services/cloud-security-assessment/">Cloud Security Assessment</a></li></ul></div>
 <div><h3 class="fh">Frameworks</h3><ul><li><a href="/ai-governance/#nist-ai-rmf">NIST AI RMF</a></li><li><a href="/ai-governance/#eu-ai-act">EU AI Act</a></li><li><a href="/iso-42001/">ISO/IEC 42001</a></li><li><a href="/soc-2-compliance/#trust-services-criteria">SOC 2 TSC</a></li></ul></div>
 <div><h3 class="fh">Company</h3><ul><li><a href="/mukesh-bhakar/">About Mukesh Bhakar</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/terms-of-service/">Terms of Service</a></li><li><a href="mailto:{SITE["email"]}">{SITE["email"]}</a></li><li><a href="{SITE["linkedin"]}" rel="noopener">LinkedIn</a></li><li><a href="https://clutch.co/profile/secblox" rel="noopener">Secblox on Clutch</a></li></ul></div>
 </div>
@@ -183,7 +183,7 @@ home_faqs = [
  ("How long does SOC 2 take?", "Most startups reach SOC 2 Type I readiness in 6–10 weeks. A Type II report adds an observation window, typically 3–6 months for a first report, before the auditor issues the opinion."),
  ("Do you replace compliance automation platforms?", "No — we make them work. We are platform-agnostic: we implement and operate the leading compliance automation platforms, and we will tell you honestly if a lighter, cheaper setup is enough for your stage."),
  ("Can you help us with AI governance if we already have SOC 2?", "Yes. Most of our AI governance work maps onto an existing SOC 2 control set, so you extend what you have — AI inventory, model risk assessments, AI policies and ISO 42001 controls — instead of starting a second program from scratch."),
- ("Do you perform penetration testing?", "Yes. Penetration testing and cloud security assessments are performed in-house by our principal consultant, not subcontracted, and findings feed directly into your SOC 2 evidence."),
+ ("Do you perform penetration testing?", "Yes. Penetration testing and cloud security assessments are performed in-house by our principal consultant, not subcontracted, and findings feed directly into your SOC 2 evidence. That includes <a href=\"/services/ai-penetration-testing/\">AI and LLM penetration testing</a> for chatbots, agents and RAG features."),
 ]
 fh, fs = faq_block(home_faqs)
 PAGES["/"] = page("/", "SOC 2 & AI Governance Consulting for AI Companies | Secblox",
@@ -206,7 +206,8 @@ f'''<section class="hero"><div class="wrap">
 <a class="card" href="/soc-2-for-ai-companies/"><div class="icon">🤖</div><span class="tag">Specialty</span><h3>SOC 2 for AI Companies</h3><p>LLM apps, model APIs, RAG pipelines and AI agents raise audit questions traditional SaaS doesn't. We know which ones your auditor will ask.</p><span class="more">SOC 2 for AI →</span></a>
 <a class="card" href="/services/penetration-testing/"><div class="icon">🎯</div><span class="tag">Add-on</span><h3>Penetration Testing</h3><p>Web app, API and cloud penetration testing performed in-house, including LLM-specific tests such as prompt injection and data leakage.</p><span class="more">Pen testing →</span></a>
 <a class="card" href="/services/cloud-security-assessment/"><div class="icon">☁️</div><span class="tag">Add-on</span><h3>Cloud Security Assessment</h3><p>AWS, Azure and GCP architecture reviews that harden your environment, satisfy SOC 2 — and often cut your cloud bill.</p><span class="more">Cloud security →</span></a>
-</div></div></section>
+</div>
+<p class="sub" style="margin-top:20px">Testing a chatbot, AI agent or RAG feature? See <a href="/services/ai-penetration-testing/">AI and LLM penetration testing</a>.</p></div></section>
 
 <section class="alt"><div class="wrap">
 <h2>How we get you audit-ready</h2>
@@ -448,7 +449,7 @@ f'''<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}<span class="eyebrow"
 <ul><li><strong>Web applications</strong> — authentication, authorization, session handling, injection and business-logic flaws (OWASP Top 10).</li>
 <li><strong>APIs</strong> — REST and GraphQL, broken object-level authorization, rate limiting and data exposure (OWASP API Top 10).</li>
 <li><strong>Cloud</strong> — AWS, Azure and GCP misconfigurations, IAM privilege escalation, exposed storage and network paths.</li>
-<li><strong>LLM & AI features</strong> — prompt injection, jailbreaks, system-prompt leakage, insecure output handling, data exfiltration via RAG and excessive agency (OWASP Top 10 for LLM Applications).</li></ul>
+<li><strong>LLM & AI features</strong> — prompt injection, jailbreaks, system-prompt leakage, insecure output handling, data exfiltration via RAG and excessive agency (OWASP Top 10 for LLM Applications). See <a href="/services/ai-penetration-testing/">AI and LLM penetration testing</a> for the full scope.</li></ul>
 <h2>What you get</h2>
 <ul><li>Executive summary and technical report with risk-rated findings</li><li>Reproduction steps and remediation guidance</li><li>Retest of fixed findings and an attestation letter for customers</li></ul>
 <h2>AI and agent security guides</h2>
@@ -456,6 +457,81 @@ f'''<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}<span class="eyebrow"
 </article>{aside()}</div></section>{cta()}''',
  schema=[service_schema("Penetration Testing", "Web, API, cloud and LLM penetration testing.", "/services/penetration-testing/", "Penetration testing")],
  crumbs=[("/services/penetration-testing/", "Penetration Testing")])
+
+# ---------------- AI / LLM PEN TEST ----------------
+aipt_faqs = [
+ ("How is AI penetration testing different from a normal pen test?", "A normal pen test looks for flaws in code, configuration and access control. AI features add a layer that follows instructions written in plain language, so attackers can strike through text, documents and data instead of code. AI penetration testing covers that layer, and it works best alongside testing of the web app and APIs around it."),
+ ("Do we need AI penetration testing for SOC 2?", "SOC 2 does not name a specific test. Auditors look for evidence that you find and fix vulnerabilities in the systems in scope, and a penetration test is the usual evidence. If your AI features are part of the product you are getting audited, a test that skips them leaves a gap that auditors and enterprise buyers can see. See <a href=\"/soc-2-for-ai-companies/\">SOC 2 for AI companies</a>."),
+ ("How often should we test our AI features?", "At least once a year, and again after a big change: a new model, a new tool or agent permission, a new data source for retrieval, or a major prompt rewrite. A short automated check on each release helps between full tests."),
+ ("What is the difference between AI penetration testing and AI red teaming?", "The terms overlap. AI red teaming usually means open-ended adversarial testing of how a model or system behaves. AI penetration testing is scoped to your product and focuses on security impact: data leaks, misuse of tools and attacks on connected systems. Our tests use red-team techniques such as jailbreaks, and every finding comes with a fix."),
+ ("Does it matter which model or AI provider we use?", "No. We test your application: the prompts, retrieval, tools and permissions you have built around the model. The same attacks apply whether you call a hosted model API or run an open-source model."),
+ ("How long does an AI penetration test take, and what does it cost?", "For a single AI feature, one to three weeks from the start of testing to the report, plus a few days for the retest. Larger scopes with several models, data sources or agents take longer. Pricing is a fixed fee, quoted after a free 30-minute scoping call and based on what is in scope."),
+]
+fh, fs = faq_block(aipt_faqs)
+AIPT_DESC = "AI and LLM penetration testing for SaaS and AI products: prompt injection, jailbreaks, RAG data leakage and agent tool abuse, mapped to the OWASP LLM Top 10."
+PAGES["/services/ai-penetration-testing/"] = page("/services/ai-penetration-testing/", "AI & LLM Penetration Testing for SaaS Products | Secblox",
+ AIPT_DESC,
+f'''<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}<span class="eyebrow">Chatbots · AI agents · RAG · LLM features</span><h1>AI and LLM penetration testing for <em>SaaS products</em>.</h1>
+<p class="lead">Hands-on testing of your chatbots, AI agents and LLM features, performed in-house by our principal consultant. Findings mapped to the OWASP Top 10 for LLM Applications, with practical fixes and a retest.</p>
+<div class="cta-row"><a class="btn btn-primary" href="{SITE["booking"]}" target="_blank" rel="noopener">Request an AI pen test quote</a></div></div></div>
+<section><div class="wrap layout"><article class="prose">
+<p><strong>AI penetration testing is a hands-on security test of a product's AI features, such as chatbots, AI agents and LLM-powered workflows, in which a tester attacks them the way a real adversary would. It shows whether an attacker can make the AI ignore its instructions, leak data, misuse its tools or send harmful output into other systems.</strong></p>
+<p>If your product has a chat assistant, an agent that takes actions, or search that answers from your documents, it has an attack surface that a normal pen test does not cover. Enterprise buyers know this, and their security reviews now ask how your AI features were tested.</p>
+<h2>What does AI penetration testing cover?</h2>
+<h3>Prompt injection (direct and indirect)</h3>
+<p>Direct injection is a user typing instructions that override yours. Indirect injection hides those instructions in content the AI reads, such as a web page, a PDF, an email, a support ticket or a tool response. We test every input your AI reads, not only the chat box. <em>OWASP: LLM01:2026 Prompt Injection.</em></p>
+<h3>Jailbreaks</h3>
+<p>Attempts to talk the model out of its safety rules and your content policy, using role-play, encoding tricks and multi-turn pressure. We check whether your guardrails hold, and whether a bypass leads to real harm in your product. <em>OWASP: LLM01:2026 Prompt Injection, which treats jailbreaking as a form of injection.</em></p>
+<h3>System-prompt leakage</h3>
+<p>Can an attacker pull out the hidden instructions, tool definitions or policy text behind your AI? We test for it and check what the attacker gains: secrets, internal logic, or rules that make other attacks easier. <em>OWASP: LLM08:2026 Hidden Context Exposure (LLM07:2025 System Prompt Leakage).</em></p>
+<h3>Data leakage through RAG</h3>
+<p>If your AI answers from documents or customer data, we test whether one user or tenant can retrieve another's data, whether access rules apply at retrieval time, and whether a poisoned document can steer answers. <em>OWASP: LLM02:2026 Sensitive Information Disclosure and LLM09:2026 Vector and Embedding Weaknesses.</em></p>
+<h3>Unsafe tool use by agents</h3>
+<p>Agents call APIs, run code, send messages and change records. We try to steer an agent into misusing the access it already has, such as exporting data, deleting records or sending email, and check that high-impact actions need human approval. <em>OWASP: LLM03:2026 Excessive Agency, plus the OWASP Top 10 for Agentic Applications where agents are in scope.</em></p>
+<h3>Output handling</h3>
+<p>AI output often flows into a browser, a database query, a shell or another service. We test whether model output can carry cross-site scripting, injection payloads or unsafe links into those systems. <em>OWASP: LLM10:2026 Improper Output Handling.</em></p>
+<table><thead><tr><th>What we test</th><th>OWASP Top 10 for LLM Applications (2026)</th><th>2025 ID</th></tr></thead><tbody>
+<tr><td>Prompt injection (direct and indirect)</td><td>LLM01 Prompt Injection</td><td>LLM01</td></tr>
+<tr><td>Jailbreaks</td><td>LLM01 Prompt Injection</td><td>LLM01</td></tr>
+<tr><td>System-prompt leakage</td><td>LLM08 Hidden Context Exposure</td><td>LLM07</td></tr>
+<tr><td>Data leakage through RAG</td><td>LLM02 Sensitive Information Disclosure, LLM09 Vector and Embedding Weaknesses</td><td>LLM02, LLM08</td></tr>
+<tr><td>Unsafe tool use by agents</td><td>LLM03 Excessive Agency</td><td>LLM06</td></tr>
+<tr><td>Output handling</td><td>LLM10 Improper Output Handling</td><td>LLM05</td></tr>
+</tbody></table>
+<p>We map to the 2026 edition of the OWASP list, published in August 2026. The 2025 IDs are shown for teams still working from the earlier list.</p>
+<h2>How does an AI pen test work?</h2>
+<ol><li><strong>Scoping call (30 minutes, free).</strong> We map your AI features, models, data sources and tools, and agree what is in scope. A written scope and fixed-fee quote follow within two working days.</li>
+<li><strong>Test window (1 to 2 weeks for one AI feature).</strong> Hands-on testing of the agreed features, guided by a threat model of your architecture.</li>
+<li><strong>Report and walkthrough (within a week of testing ending).</strong> We take your team through each finding, its risk and the fix.</li>
+<li><strong>Fixes (your timeline).</strong> Your engineers fix the findings using the remediation guidance in the report.</li>
+<li><strong>Retest (2 to 3 days).</strong> We confirm the fixes work and issue a letter you can share with customers.</li></ol>
+<h2>What do you get?</h2>
+<ul><li>An executive summary for leadership and customer security reviews</li>
+<li>A technical report with risk-rated findings, each mapped to the OWASP Top 10 for LLM Applications</li>
+<li>Reproduction steps and remediation guidance your engineers can act on</li>
+<li>A mapping of findings to SOC 2 criteria, so the report also works as audit evidence</li>
+<li>A retest of fixed findings and an attestation letter for customers</li></ul>
+<h3>Sample finding (illustrative)</h3>
+<p>This example shows the format and depth of a finding in our reports. The details are generic, not taken from a client.</p>
+<table><tbody>
+<tr><th>Title</th><td>Indirect prompt injection in support tickets exposes other customers' data</td></tr>
+<tr><th>Severity</th><td>High</td></tr>
+<tr><th>OWASP mapping</th><td>LLM01:2026 Prompt Injection, LLM02:2026 Sensitive Information Disclosure</td></tr>
+<tr><th>Affected component</th><td>Support assistant that summarises tickets and can search the knowledge base and past tickets</td></tr>
+<tr><th>What we found</th><td>A customer can submit a ticket containing hidden instructions. When a support agent asks the assistant to summarise that ticket, it follows the instructions and searches past tickets with no tenant filter. It then includes snippets from other customers' tickets in its reply.</td></tr>
+<tr><th>Impact</th><td>Any customer could read other customers' support history, including names, email addresses and account details.</td></tr>
+<tr><th>Fix</th><td>Enforce the tenant filter in the search service, not in the prompt. Treat ticket content as untrusted data, and limit the assistant's search tool to the current customer's records.</td></tr>
+<tr><th>Retest result</th><td>Fixed. Cross-tenant results were no longer returned.</td></tr>
+</tbody></table>
+<h2>How does this fit SOC 2 and AI governance?</h2>
+<p>Every finding is mapped to the SOC 2 criteria it affects, so the test feeds your audit evidence. The same results support the testing and monitoring steps of an <a href="/ai-governance/">AI governance program</a> and <a href="/iso-42001/">ISO 42001 readiness</a>. Need web, API or cloud testing as well? See our <a href="/services/penetration-testing/">penetration testing service</a>.</p>
+<h2>AI security guides</h2>
+<ul><li><a href="/blog/ai-security-assessment/">AI security assessment: scope and process</a></li><li><a href="/blog/prompt-injection-controls-soc-2/">Prompt injection: what auditors and buyers expect</a></li><li><a href="/blog/agentic-ai-security/">Agentic AI security: the OWASP Top 10 explained</a></li><li><a href="/blog/zero-trust-for-ai-agents/">Zero trust for AI agents: 6 controls that matter</a></li></ul>
+<h2>Frequently asked questions</h2>
+{fh}
+</article>{aside()}</div></section>{cta("Shipping an AI feature to enterprise customers?", "Book a free 30-minute scoping call. We'll look at your AI features and agree what a test should cover. No obligation.")}''',
+ schema=[fs, service_schema("AI and LLM Penetration Testing", AIPT_DESC, "/services/ai-penetration-testing/", "AI penetration testing")],
+ crumbs=[("/services/penetration-testing/", "Penetration Testing"), ("/services/ai-penetration-testing/", "AI and LLM Penetration Testing")])
 
 # ---------------- CLOUD ----------------
 cloud_faqs = [
@@ -984,7 +1060,7 @@ def redirect_page(target):
 # ---------------- CONTENT STANDARD CHECK (build fails if a post misses the SEO + LLM standard) ----------------
 VENDOR_BLOCKLIST = ["vanta", "sprinto", "scrut", "drata", "secureframe", "thoropass"]
 PILLARS = ["/soc-2-compliance/", "/ai-governance/", "/iso-42001/", "/soc-2-for-ai-companies/",
-           "/services/penetration-testing/", "/services/cloud-security-assessment/", "/gdpr-compliance/"]
+           "/services/penetration-testing/", "/services/ai-penetration-testing/", "/services/cloud-security-assessment/", "/gdpr-compliance/"]
 
 FULL_STANDARD_FROM = "2026-12-07"
 

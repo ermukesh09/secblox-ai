@@ -38,7 +38,7 @@ The most serious findings rarely need exotic attacks. In multi-tenant products, 
 1. **Scope.** Agree which AI features, models, data sources, agents and environments are in scope, and the frameworks to map against.
 2. **Architecture and data-flow review.** Trace how a request moves through the product: user, application, retrieval, model, tools and back. Most risks are visible on this diagram before any testing starts.
 3. **Threat modelling.** Map likely attacks using MITRE ATLAS, the OWASP Top 10 for LLM Applications and the OWASP Top 10 for Agentic Applications. This keeps testing focused on what matters for your design.
-4. **Hands-on testing.** Direct and indirect prompt injection, attempts to extract system prompts and sensitive data, cross-tenant retrieval tests, tool and permission abuse, memory poisoning where memory exists, and standard web and API testing around the AI feature.
+4. **Hands-on testing.** Direct and indirect prompt injection, attempts to extract system prompts and sensitive data, cross-tenant retrieval tests, tool and permission abuse, memory poisoning where memory exists, and standard web and API testing around the AI feature. This is the core of [AI penetration testing](/services/ai-penetration-testing/).
 5. **Configuration review.** Model endpoints, key management, logging, rate limits and third-party model and package versions in your cloud environment.
 6. **Report and walkthrough.** Findings ranked by real-world risk, with evidence, remediation steps and an owner for each.
 7. **Re-test.** Confirm that critical and high findings are fixed, with a letter you can share with customers and auditors.

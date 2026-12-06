@@ -55,7 +55,7 @@ Indirect injection is the bigger risk for SaaS products using **RAG** (retrieval
 
 ## How to test it
 
-Include LLM-specific testing in your annual penetration test: direct and indirect injection, system-prompt extraction, insecure output handling, cross-tenant retrieval, and excessive agent permissions. The OWASP Top 10 for LLM Applications is a useful checklist. See our [penetration testing service](/services/penetration-testing/).
+Include LLM-specific testing in your annual penetration test: direct and indirect injection, system-prompt extraction, insecure output handling, cross-tenant retrieval, and excessive agent permissions. The OWASP Top 10 for LLM Applications is a useful checklist. See our [LLM penetration testing service](/services/ai-penetration-testing/).
 
 ## How to evidence it for SOC 2
 

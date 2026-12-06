@@ -56,7 +56,7 @@ These are the same principles we cover in [zero trust for AI agents](/blog/zero-
 
 ## How do you test agentic AI before go-live?
 
-Each control is an assumption until it has been tested under attack. Least privilege on paper and least privilege when someone is actively trying to misuse the agent are not the same thing. A pre-launch test should try to:
+Each control is an assumption until it has been tested under attack. Least privilege on paper and least privilege when someone is actively trying to misuse the agent are not the same thing. An [AI penetration test](/services/ai-penetration-testing/) checks this directly. A pre-launch test should try to:
 
 - **Hijack the goal through every input the agent reads** — not just the chat box, but documents, web pages, emails, tickets and tool outputs (indirect prompt injection).
 - **Misuse legitimate permissions** — can the agent be steered into deleting, exporting or sending data using access it's allowed to have?
