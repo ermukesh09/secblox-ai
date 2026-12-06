@@ -75,7 +75,7 @@ Our guide to [continuous SOC 2 compliance](/blog/continuous-soc-2-compliance/) c
 
 ## In practice
 
-The pattern we see most often in SaaS companies on AWS is that the cloud is better secured than the evidence suggests. Engineers have done sensible things — SSO, encrypted databases, nightly backups — but nobody has recorded access reviews, the backups have never been restored to another region, and logging is on in some accounts but not all. Closing those gaps is usually a few weeks of focused work, not a rebuild. Mapping each cloud control to SOC 2 first, then checking which ISO 27001 and GDPR requirements it already covers, avoids doing the same work three times.
+The pattern we see most often in SaaS companies on AWS is that the cloud is better secured than the evidence suggests. Engineers have done sensible things — SSO, encrypted databases, nightly backups — but nobody has recorded access reviews, the backups have never been restored to another region, and logging is on in some accounts but not all. Closing those gaps is usually a few weeks of focused work, not a rebuild. Mapping each cloud control to SOC 2 first, then checking which [ISO 27001](/blog/soc-2-vs-iso-27001/) and GDPR requirements it already covers, avoids doing the same work three times.
 
 ## FAQ
 

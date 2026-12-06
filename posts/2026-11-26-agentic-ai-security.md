@@ -21,7 +21,7 @@ That changes where security has to focus. With a plain large language model (LLM
 
 The OWASP GenAI Security Project published the Top 10 for Agentic Applications on 9 December 2025, as the 2026 edition. It sits alongside the better-known OWASP Top 10 for LLM Applications, which focuses on the model layer; the agentic list focuses on what happens when AI systems act. The risks are numbered ASI01 to ASI10.
 
-![The ten risks in the OWASP Top 10 for Agentic Applications 2026, each paired with the main control that reduces it](/assets/blog/agentic-ai-security-owasp-top-10.png){width=1200 height=1320}
+![The ten risks in the OWASP Top 10 for Agentic Applications 2026, each paired with the main control that reduces it](/assets/blog/agentic-ai-security-owasp-top-10.webp){width=1200 height=1320}
 *The ten agentic risk categories and the control we start with for each.*
 
 ## The 10 agentic AI risks, in plain English

@@ -15,7 +15,7 @@ takeaways: ISO/IEC 42001 is a certifiable AI management system standard; NIST AI
 |---|---|---|
 | Type | International management system standard | Voluntary framework from the US NIST |
 | Published | December 2023 | January 2023 |
-| Certification | Yes, by an accredited certification body | No certification exists |
+| Certification | Yes, by an accredited certification body ([cost and timeline](/blog/iso-42001-certification-cost-timeline/)) | No certification exists |
 | Cost to access | Paid standard | Free |
 | Structure | Management system clauses plus Annex A controls | Four functions: Govern, Map, Measure, Manage |
 | Best for | Proving AI governance to customers and regulators | Building a practical AI risk process |
@@ -23,7 +23,7 @@ takeaways: ISO/IEC 42001 is a certifiable AI management system standard; NIST AI
 
 ## What ISO 42001 requires
 
-ISO 42001 follows the same management system structure as ISO 27001, so it will look familiar if you already have that. You define the scope of your AI management system, set an AI policy and objectives, run AI risk assessments and AI system impact assessments, choose controls from Annex A, and keep the system running with internal audits and management reviews. A certification body then audits you, and certificates are maintained with surveillance audits.
+ISO 42001 follows the same management system structure as [ISO 27001](/blog/soc-2-vs-iso-27001/), so it will look familiar if you already have that. You define the scope of your AI management system, set an AI policy and objectives, run AI risk assessments and AI system impact assessments, choose controls from Annex A, and keep the system running with internal audits and management reviews. A certification body then audits you, and certificates are maintained with surveillance audits.
 
 ## What NIST AI RMF asks for
 

@@ -19,7 +19,7 @@ It sits between two neighbouring activities. A **penetration test** focuses on e
 
 ## What does an AI security assessment cover?
 
-![The six layers tested in an AI security assessment: governance, data, model and prompts, application and RAG, agents and tools, and cloud and supply chain](/assets/blog/ai-security-assessment-layers.png){width=1200 height=1100}
+![The six layers tested in an AI security assessment: governance, data, model and prompts, application and RAG, agents and tools, and cloud and supply chain](/assets/blog/ai-security-assessment-layers.webp){width=1200 height=1100}
 *The six layers of an AI product we review and test.*
 
 | Layer | What we review | Typical findings |

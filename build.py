@@ -23,7 +23,7 @@ SITE = {
 }
 OUT = "site"
 TODAY = datetime.date.today().isoformat()
-PAGES_UPDATED = "2026-12-04"  # bump when service/static page content changes (used in sitemap + schema)
+PAGES_UPDATED = "2026-12-06"  # bump when service/static page content changes (used in sitemap + schema)
 
 NAV = [("/soc-2-compliance/", "SOC 2"), ("/ai-governance/", "AI Governance"),
        ("/iso-42001/", "ISO 42001"), ("/soc-2-for-ai-companies/", "SOC 2 for AI"),
@@ -290,6 +290,11 @@ f'''<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}<span class="eyebrow"
 <li><a href="/blog/how-to-choose-a-soc-2-auditor/">How to choose a SOC 2 auditor</a></li>
 <li><a href="/blog/soc-2-consultant-vs-compliance-platform/">SOC 2 consultant vs compliance platform</a></li>
 <li><a href="/blog/soc-2-readiness-assessment/">What a SOC 2 readiness assessment covers</a></li>
+<li><a href="/blog/soc-2-type-1-vs-type-2/">SOC 2 Type 1 vs Type 2: which do you need?</a></li>
+<li><a href="/blog/how-long-does-soc-2-take/">How long SOC 2 takes</a></li>
+<li><a href="/blog/soc-2-trust-services-criteria/">The SOC 2 Trust Services Criteria explained</a></li>
+<li><a href="/blog/continuous-soc-2-compliance/">Continuous SOC 2 compliance and easy renewals</a></li>
+<li><a href="/blog/soc-2-vs-iso-27001/">SOC 2 vs ISO 27001 for US and UK buyers</a></li>
 <li><a href="/soc-2-readiness-checklist/">Free SOC 2 readiness checklist and self-assessment</a></li></ul>
 
 <h2>Frequently asked questions</h2>
@@ -341,6 +346,9 @@ f'''<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}<span class="eyebrow"
 <tr><td><strong>Outcome</strong></td><td>Maturity profile & roadmap</td><td>Third-party certificate</td><td>Conformity & documentation</td></tr>
 </tbody></table></div>
 
+<h2>AI governance guides</h2>
+<ul><li><a href="/blog/ai-governance-for-saas-startups/">AI governance for SaaS startups</a></li><li><a href="/blog/nist-ai-rmf-explained/">NIST AI RMF explained</a></li><li><a href="/blog/ai-risk-assessment-template/">AI risk assessment template</a></li><li><a href="/blog/ai-acceptable-use-policy/">AI acceptable use policy</a></li><li><a href="/blog/shadow-ai-governance/">Shadow AI governance</a></li><li><a href="/blog/ai-vendor-risk-assessment-questions/">AI vendor risk assessment questions</a></li><li><a href="/blog/eu-ai-act-for-us-saas-companies/">The EU AI Act for US SaaS companies</a></li><li><a href="/blog/eu-ai-act-article-50-transparency/">EU AI Act Article 50 transparency rules</a></li></ul>
+
 <h2>Frequently asked questions</h2>
 {fh}
 </article>{aside()}</div></section>{cta("Make your AI a sales advantage, not a blocker.", "Book a free call and we'll map your AI systems against NIST AI RMF, ISO 42001 and the EU AI Act in 30 minutes.")}''',
@@ -382,6 +390,9 @@ f'''<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}<span class="eyebrow"
 <h2>Reuse your SOC 2 investment</h2>
 <p>Access control, change management, vendor risk, incident response, logging and risk assessment already exist in a mature SOC 2 program. We map them into your AIMS so the incremental effort goes into the AI-specific requirements. See <a href="/blog/soc-2-vs-iso-42001/">SOC 2 vs ISO 42001</a>.</p>
 
+<h2>ISO 42001 guides</h2>
+<ul><li><a href="/blog/iso-42001-certification-cost-timeline/">ISO 42001 certification cost and timeline</a></li><li><a href="/blog/iso-42001-vs-nist-ai-rmf/">ISO 42001 vs NIST AI RMF</a></li><li><a href="/blog/soc-2-vs-iso-42001/">SOC 2 vs ISO 42001</a></li><li><a href="/blog/ai-risk-assessment-template/">AI risk assessment template</a></li></ul>
+
 <h2>Frequently asked questions</h2>
 {fh}
 </article>{aside()}</div></section>{cta()}''',
@@ -416,6 +427,9 @@ f'''<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}<span class="eyebrow"
 
 <h2>Going beyond SOC 2</h2>
 <p>SOC 2 answers the security question. Buyers increasingly also want AI-specific assurance. We layer <a href="/ai-governance/">AI governance</a> aligned to NIST AI RMF, and <a href="/iso-42001/">ISO 42001</a> when certification is needed, onto the same control set.</p>
+
+<h2>SOC 2 for AI guides</h2>
+<ul><li><a href="/blog/soc-2-checklist-for-ai-startups/">SOC 2 checklist for AI startups</a></li><li><a href="/blog/does-soc-2-cover-ai-llm-vendors/">Does SOC 2 cover AI and LLM vendors?</a></li><li><a href="/blog/prompt-injection-controls-soc-2/">Prompt injection controls for SOC 2</a></li><li><a href="/blog/ai-vendor-risk-assessment-questions/">AI vendor risk assessment questions</a></li><li><a href="/blog/ai-security-assessment/">AI security assessment: scope and process</a></li></ul>
 
 <h2>Frequently asked questions</h2>
 {fh}
@@ -665,8 +679,28 @@ def post_card(p):
             f'<h3>{esc(p["title"])}</h3><p>{esc(p["desc"])}</p>'
             f'<p style="margin-top:12px;font-size:13px">{p["date"]} · {p["mins"]} min read</p></a>')
 
+def _related_map(posts, k=3):
+    """Pick k related posts per post: rarer shared tags weigh more, and ties go to the post with the
+    fewest inbound sidebar links so far, so older posts are not starved of links (connects the whole cluster)."""
+    import math
+    df = {}
+    for q in posts:
+        for t in set(q["tags"]): df[t] = df.get(t, 0) + 1
+    n = len(posts); inbound = {q["slug"]: 0 for q in posts}; out = {}
+    def score(a, b): return sum(math.log(n / df[t]) for t in set(a["tags"]) & set(b["tags"]))
+    for p in sorted(posts, key=lambda q: (q["date"], q["slug"])):
+        cands = sorted((q for q in posts if q is not p), key=lambda q: (-score(p, q), q["slug"]))
+        top = [q for q in cands if score(p, q) > 0][:k * 3] or cands[:k * 3]
+        best = max(score(p, q) for q in top)
+        pick = sorted(top, key=lambda q: (-(score(p, q) >= best * 0.6), inbound[q["slug"]], -score(p, q), q["slug"]))[:k]
+        for q in pick: inbound[q["slug"]] += 1
+        out[p["slug"]] = pick
+    return out
+
+RELATED = _related_map(POSTS)
+
 for i, p in enumerate(POSTS):
-    related = [q for q in POSTS if q is not p and set(q["tags"]) & set(p["tags"])][:3] or [q for q in POSTS if q is not p][:3]
+    related = RELATED[p["slug"]]
     rel_html = "".join(f'<a href="{q["url"]}">{esc(q["title"])}</a><br>' for q in related)
     tags_html = " ".join(f'<span class="tag">{esc(t)}</span>' for t in p["tags"])
     upd = f' · Updated <time datetime="{p["updated"]}">{p["updated"]}</time>' if p["updated"] != p["date"] else ""
