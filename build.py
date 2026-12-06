@@ -26,7 +26,7 @@ TODAY = datetime.date.today().isoformat()
 PAGES_UPDATED = "2026-12-07"  # bump when service/static page content changes (used in sitemap + schema)
 
 NAV = [("/soc-2-compliance/", "SOC 2"), ("/ai-governance/", "AI Governance"),
-       ("/iso-42001/", "ISO 42001"), ("/soc-2-for-ai-companies/", "SOC 2 for AI"),
+       ("/services/penetration-testing/", "Pen Testing"), ("/services/cloud-security-assessment/", "Cloud Security"),
        ("/soc-2-readiness-checklist/", "Readiness Check"), ("/blog/", "Blog"), ("/mukesh-bhakar/", "About")]
 
 def esc(s): return html.escape(s, quote=True)
@@ -63,7 +63,7 @@ def page(path, title, desc, body, schema=None, crumbs=None, ptype="WebPage", noi
         footer_html = f'''<footer><div class="wrap">
 <div class="foot">
 <div><a class="logo" href="/">{LOGO_SVG}<span class="wordmark">Secblox</span></a><p style="margin-top:14px;max-width:340px">SOC 2 and AI governance for SaaS and AI companies. Practitioner-led readiness, implementation and audit support.</p></div>
-<div><h3 class="fh">Services</h3><ul><li><a href="/soc-2-compliance/">SOC 2 Compliance</a></li><li><a href="/ai-governance/">AI Governance</a></li><li><a href="/iso-42001/">ISO 42001 Readiness</a></li><li><a href="/soc-2-for-ai-companies/">SOC 2 for AI Companies</a></li><li><a href="/services/penetration-testing/">Penetration Testing</a></li><li><a href="/services/cloud-security-assessment/">Cloud Security Assessment</a></li></ul></div>
+<div><h3 class="fh">Services</h3><ul><li><a href="/soc-2-compliance/">SOC 2 Compliance</a></li><li><a href="/ai-governance/">AI Governance &amp; ISO 42001</a></li><li><a href="/services/penetration-testing/">Penetration Testing</a></li><li><a href="/services/cloud-security-assessment/">Cloud Security Assessment</a></li></ul></div>
 <div><h3 class="fh">Frameworks</h3><ul><li><a href="/ai-governance/#nist-ai-rmf">NIST AI RMF</a></li><li><a href="/ai-governance/#eu-ai-act">EU AI Act</a></li><li><a href="/iso-42001/">ISO/IEC 42001</a></li><li><a href="/soc-2-compliance/#trust-services-criteria">SOC 2 TSC</a></li></ul></div>
 <div><h3 class="fh">Company</h3><ul><li><a href="/mukesh-bhakar/">About Mukesh Bhakar</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/terms-of-service/">Terms of Service</a></li><li><a href="mailto:{SITE["email"]}">{SITE["email"]}</a></li><li><a href="{SITE["linkedin"]}" rel="noopener">LinkedIn</a></li><li><a href="https://clutch.co/profile/secblox" rel="noopener">Secblox on Clutch</a></li></ul></div>
 </div>
@@ -201,15 +201,13 @@ f'''<section class="hero"><div class="wrap">
 <section><div class="wrap">
 <h2>One program. Two of the questions that close enterprise deals.</h2>
 <p class="sub">SOC 2 proves your security controls work. AI governance proves your AI is managed responsibly. We build them as one connected control set, so you don't pay twice for evidence.</p>
-<div class="grid g3">
-<a class="card" href="/soc-2-compliance/"><div class="icon">🛡️</div><span class="tag">Core</span><h3>SOC 2 Compliance</h3><p>Readiness, gap assessment, control implementation, policies, evidence and auditor management for SOC 2 Type I and Type II.</p><span class="more">SOC 2 services →</span></a>
-<a class="card" href="/ai-governance/"><div class="icon">🧭</div><span class="tag">AI</span><h3>AI Governance</h3><p>AI inventory, risk assessment, AI policies and controls aligned to NIST AI RMF and EU AI Act obligations — practical, not theoretical.</p><span class="more">AI governance →</span></a>
-<a class="card" href="/iso-42001/"><div class="icon">📐</div><span class="tag">Certification</span><h3>ISO/IEC 42001 Readiness</h3><p>Build an AI Management System (AIMS) ready for certification audit — scoped, documented and mapped to your existing SOC 2 controls.</p><span class="more">ISO 42001 →</span></a>
-<a class="card" href="/soc-2-for-ai-companies/"><div class="icon">🤖</div><span class="tag">Specialty</span><h3>SOC 2 for AI Companies</h3><p>LLM apps, model APIs, RAG pipelines and AI agents raise audit questions traditional SaaS doesn't. We know which ones your auditor will ask.</p><span class="more">SOC 2 for AI →</span></a>
-<a class="card" href="/services/penetration-testing/"><div class="icon">🎯</div><span class="tag">Add-on</span><h3>Penetration Testing</h3><p>Web app, API and cloud penetration testing performed in-house, including LLM-specific tests such as prompt injection and data leakage.</p><span class="more">Pen testing →</span></a>
-<a class="card" href="/services/cloud-security-assessment/"><div class="icon">☁️</div><span class="tag">Add-on</span><h3>Cloud Security Assessment</h3><p>AWS, Azure and GCP architecture reviews that harden your environment, satisfy SOC 2 — and often cut your cloud bill.</p><span class="more">Cloud security →</span></a>
+<div class="grid g2">
+<a class="card" href="/soc-2-compliance/"><div class="icon">🛡️</div><span class="tag">Core</span><h3>SOC 2 Compliance</h3><p>Readiness, gap assessment, control implementation, policies, evidence and auditor management for SOC 2 Type I and Type II, including the AI-specific controls auditors now ask LLM, RAG and AI-agent products about.</p><span class="more">SOC 2 services →</span></a>
+<a class="card" href="/ai-governance/"><div class="icon">🧭</div><span class="tag">AI</span><h3>AI Governance &amp; ISO 42001</h3><p>AI inventory, risk assessment, AI policies and controls aligned to NIST AI RMF and the EU AI Act, and an AI Management System ready for ISO/IEC 42001 certification, mapped to your SOC 2 controls.</p><span class="more">AI governance →</span></a>
+<a class="card" href="/services/penetration-testing/"><div class="icon">🎯</div><span class="tag">Add-on</span><h3>Penetration Testing</h3><p>Web app, API and cloud penetration testing performed in-house, including AI and LLM testing for prompt injection and data leakage.</p><span class="more">Pen testing →</span></a>
+<a class="card" href="/services/cloud-security-assessment/"><div class="icon">☁️</div><span class="tag">Add-on</span><h3>Cloud Security Assessment</h3><p>AWS, Azure and GCP architecture reviews that harden your environment, satisfy SOC 2, and often cut your cloud bill.</p><span class="more">Cloud security →</span></a>
 </div>
-<p class="sub" style="margin-top:20px">Testing a chatbot, AI agent or RAG feature? See <a href="/services/ai-penetration-testing/">AI and LLM penetration testing</a>.</p></div></section>
+<p class="sub" style="margin-top:20px">Building with AI? See <a href="/soc-2-for-ai-companies/">SOC 2 for AI companies</a>, <a href="/iso-42001/">ISO 42001 readiness</a> and <a href="/services/ai-penetration-testing/">AI and LLM penetration testing</a>.</p></div></section>
 
 <section class="alt"><div class="wrap">
 <h2>How we get you audit-ready</h2>
@@ -286,6 +284,9 @@ f'''<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}<span class="eyebrow"
 <li><strong>Weeks 3–8:</strong> policy rollout and control implementation</li>
 <li><strong>Weeks 8–10:</strong> Type I audit (optional)</li>
 <li><strong>Months 3–9:</strong> Type II observation window and audit</li></ul>
+
+<h2>Building an AI product?</h2>
+<p>LLM features, RAG pipelines and AI agents add audit questions that a standard SaaS SOC 2 doesn't cover. See <a href="/soc-2-for-ai-companies/">SOC 2 for AI companies</a> for the extra controls and what auditors ask.</p>
 
 <h2>SOC 2 guides</h2>
 <ul><li><a href="/blog/soc-2-cost-for-startups/">SOC 2 cost for startups: audit, tools and budget</a></li>
@@ -400,7 +401,7 @@ f'''<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}<span class="eyebrow"
 {fh}
 </article>{aside()}</div></section>{cta()}''',
  schema=[fs, service_schema("ISO/IEC 42001 Readiness", "AI Management System design, impact assessments, Annex A control implementation and certification support.", "/iso-42001/", "ISO 42001 consulting")],
- crumbs=[("/iso-42001/", "ISO 42001")])
+ crumbs=[("/ai-governance/", "AI Governance"), ("/iso-42001/", "ISO 42001")])
 
 # ---------------- SOC 2 for AI ----------------
 s4ai_faqs = [
@@ -438,7 +439,7 @@ f'''<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}<span class="eyebrow"
 {fh}
 </article>{aside()}</div></section>{cta()}''',
  schema=[fs, service_schema("SOC 2 for AI Companies", "SOC 2 readiness for LLM, RAG and AI-agent products, including AI-specific controls and system description.", "/soc-2-for-ai-companies/", "Compliance consulting")],
- crumbs=[("/soc-2-for-ai-companies/", "SOC 2 for AI Companies")])
+ crumbs=[("/soc-2-compliance/", "SOC 2 Compliance"), ("/soc-2-for-ai-companies/", "SOC 2 for AI Companies")])
 
 # ---------------- PEN TEST ----------------
 pt_faqs = [
