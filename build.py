@@ -986,8 +986,10 @@ VENDOR_BLOCKLIST = ["vanta", "sprinto", "scrut", "drata", "secureframe", "thorop
 PILLARS = ["/soc-2-compliance/", "/ai-governance/", "/iso-42001/", "/soc-2-for-ai-companies/",
            "/services/penetration-testing/", "/services/cloud-security-assessment/", "/gdpr-compliance/"]
 
+FULL_STANDARD_FROM = "2026-12-07"
+
 def validate_content():
-    errs = []
+    errs = []; warns = []
     for p in POSTS:
         u = p["url"]; md = p["md"]; low = md.lower()
         t = f'{p["title"]} | Secblox'
@@ -1015,6 +1017,21 @@ def validate_content():
         if p["date"] >= "2026-11-21" and wc < 1000: errs.append(f"{u}: {wc} words (new posts need 1,000+)")
         for v in VENDOR_BLOCKLIST:
             if re.search(rf"\b{v}\b", low + " " + p["title"].lower() + " " + p["desc"].lower()): errs.append(f"{u}: vendor name '{v}' not allowed")
+        # Full content standard (approved 19 Nov 2026). Enforced for posts published or updated on/after
+        # FULL_STANDARD_FROM; older posts get warnings until they are refreshed.
+        gaps = []
+        body_h2 = [h.strip() for h in re.findall(r"^## (.+)$", md, re.M) if not re.match(r"(faq|faqs|frequently asked questions)$", h.strip(), re.I)]
+        if sum(1 for h in body_h2 if h.endswith("?")) < 4: gaps.append("needs at least 4 question-style H2s (ending in '?')")
+        if not re.search(r"^## In practice\s*$", md, re.M | re.I): gaps.append("needs an '## In practice' section from real experience")
+        if not ("|---" in md or "| ---" in md or re.search(r"^- \[ \]", md, re.M)): gaps.append("needs at least one table or checklist")
+        kw_words = [w for w in re.findall(r"[a-z0-9]+", p.get("keyword", "").lower())]
+        if kw_words and not all(w in re.findall(r"[a-z0-9]+", p["title"].lower()) for w in kw_words):
+            gaps.append(f"title should contain the primary keyword '{p.get('keyword')}'")
+        if wc < 1000: gaps.append(f"{wc} words (need 1,000+)")
+        if not imgs: gaps.append("needs at least one diagram/image in the body")
+        if gaps:
+            if max(p["date"], p["updated"]) >= FULL_STANDARD_FROM: errs += [f"{u}: {g}" for g in gaps]
+            else: warns.append((u, gaps))
     seen = {}
     for p in POSTS:
         k = p.get("keyword", "").lower()
@@ -1024,6 +1041,9 @@ def validate_content():
     if errs:
         raise SystemExit("CONTENT STANDARD FAILED:\n  - " + "\n  - ".join(errs))
     print(f"Content standard: {len(POSTS)} posts passed")
+    if warns:
+        print(f"Refresh needed: {len(warns)} older posts don't meet the full standard yet (enforced once 'updated' is {FULL_STANDARD_FROM} or later):")
+        for u, g in warns: print(f"  - {u}: " + "; ".join(g))
 
 # ---------------- BUILD ----------------
 def build():
