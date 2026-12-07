@@ -289,7 +289,7 @@ f'''<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}<span class="eyebrow"
 <p>LLM features, RAG pipelines and AI agents add audit questions that a standard SaaS SOC 2 doesn't cover. See <a href="/soc-2-for-ai-companies/">SOC 2 for AI companies</a> for the extra controls and what auditors ask.</p>
 
 <h2>SOC 2 guides</h2>
-<ul><li><a href="/blog/soc-2-cost-for-startups/">SOC 2 cost for startups: audit, tools and budget</a></li>
+<ul><li><a href="/blog/soc-2-cost-for-startups/">SOC 2 cost for startups (2026): audit fees and Secblox prices</a></li>
 <li><a href="/blog/soc-2-audit-process/">The SOC 2 audit process, step by step</a></li>
 <li><a href="/blog/how-to-choose-a-soc-2-auditor/">How to choose a SOC 2 auditor</a></li>
 <li><a href="/blog/soc-2-consultant-vs-compliance-platform/">SOC 2 consultant vs compliance platform</a></li>
@@ -654,7 +654,8 @@ f'''<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}<span class="eyebrow"
 <h2>Deliverables</h2>
 <p>A prioritised findings report with remediation steps, a target architecture, a SOC 2 control mapping and a re-test letter — plus hands-on remediation support if you want it. See also our <a href="/services/penetration-testing/">penetration testing</a> and <a href="/soc-2-compliance/">SOC 2 compliance</a> services.</p>
 <h2>Cloud security guides</h2>
-<ul><li><a href="/blog/aws-security-assessment/">AWS security assessment: checklist and process</a></li>
+<ul><li><a href="/blog/cloud-security-assessment-checklist/">Cloud security assessment checklist (AWS, Azure, Google Cloud)</a></li>
+<li><a href="/blog/aws-security-assessment/">AWS security assessment: checklist and process</a></li>
 <li><a href="/blog/cloud-security-posture-management/">Cloud security posture management (CSPM) for startups</a></li>
 <li><a href="/blog/cloud-security-compliance/">Cloud security compliance for SaaS companies</a></li>
 <li><a href="/blog/cloud-security-architecture/">Cloud security architecture for SaaS startups</a></li></ul>

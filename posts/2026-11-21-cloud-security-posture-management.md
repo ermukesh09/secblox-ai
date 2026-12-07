@@ -68,7 +68,7 @@ A practical baseline for a startup on AWS looks like this:
 6. **Route critical and high findings** to a channel or ticket queue that a named person owns.
 7. **Review weekly**, and track the count of open critical and high findings as a simple metric.
 
-Our [AWS security assessment checklist](/blog/aws-security-assessment/) goes deeper on the ten areas to review and the order to fix them in.
+Our [AWS security assessment checklist](/blog/aws-security-assessment/) goes deeper on the ten areas to review and the order to fix them in, and the [cloud security assessment checklist](/blog/cloud-security-assessment-checklist/) covers Azure and Google Cloud too.
 
 ## How do you prioritise CSPM findings?
 

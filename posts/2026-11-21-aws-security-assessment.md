@@ -39,6 +39,8 @@ It's sometimes called an **AWS security audit**. The difference is mostly emphas
 | 9. Backup and recovery | Automated backups, cross-region or cross-account copies, and a tested restore with RTO/RPO evidence |
 | 10. Incident response | A written plan, tested runbooks and the access needed to investigate quickly |
 
+Running more than one cloud? Our [cloud security assessment checklist](/blog/cloud-security-assessment-checklist/) covers the same areas across AWS, Azure and Google Cloud.
+
 ## How does the assessment process work?
 
 1. **Scope** — accounts, regions, workloads and the standard you want to measure against.
