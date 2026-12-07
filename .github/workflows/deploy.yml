@@ -47,7 +47,11 @@ jobs:
           domain = re.search(r'"domain": "(https://[^"]+)"', src).group(1)
           host = domain.replace("https://", "")
           sitemap = urllib.request.urlopen(domain + "/sitemap.xml", timeout=30).read().decode()
-          urls = re.findall(r"<loc>(.*?)</loc>", sitemap)
+          import datetime
+          # Send only pages whose sitemap lastmod is today or yesterday (IST), so unchanged URLs aren't re-pinged
+          cutoff = (datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30) - datetime.timedelta(days=1)).date().isoformat()
+          pairs = re.findall(r"<loc>(.*?)</loc><lastmod>(.*?)</lastmod>", sitemap)
+          urls = [u for u, m in pairs if m[:10] >= cutoff] or [domain + "/", domain + "/blog/"]
           body = json.dumps({"host": host, "key": key, "keyLocation": f"{domain}/{key}.txt", "urlList": urls}).encode()
           req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
                                        headers={"Content-Type": "application/json; charset=utf-8"})
