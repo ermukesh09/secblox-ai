@@ -45,14 +45,14 @@ def card(d, x, y, w, h, c, title, price, items):
 
 # 1. SOC 2 cost: who you pay
 W, H = 1200, 900; im, d = base(W, H)
-header(d, "SOC 2 COST FOR STARTUPS", "Who you pay, and for what", "Lean startup, Security criteria only (published audit-fee estimates)")
+header(d, "SOC 2 COST FOR STARTUPS", "Who you pay, and for what", "Most early-stage startups: around $5K all-in, no hassle")
 bw, gap, y0, h0 = 330, 35, 230, 440
-card(d, 70, y0, bw, h0, TEAL, "Secblox", "from $2,500", ["Scoping and gap fixes", "Policies and evidence", "Pen test included", "Retest of fixes", "Works with audit firm"])
-card(d, 70+bw+gap, y0, bw, h0, VIOLET, "CPA audit firm", "paid separately", ["Type I: ~$5k-7k", "Type II: ~$7k-10k", "Wider scope costs more", "Issues the SOC 2 report", "Annual renewal"])
+card(d, 70, y0, bw, h0, TEAL, "Secblox", "from $2,500", ["Scoping and gap fixes", "Policies and evidence", "Pen test included", "Cloud security assessment", "Works with audit firm"])
+card(d, 70+bw+gap, y0, bw, h0, VIOLET, "CPA audit firm", "$1,500 - $10K", ["Via firms we work with", "Paid to the firm directly", "Wider scope costs more", "Issues the SOC 2 report", "Annual renewal"])
 card(d, 70+2*(bw+gap), y0, bw, h0, AMBER, "Your own costs", "varies", ["Team time", "Platform (optional)", "Missing security tools", "Cloud-native first", "Size it to headcount"])
 arrow(d, 70+bw+2, 450, 70+bw+gap-2, 450); arrow(d, 70+2*bw+gap+2, 450, 70+2*(bw+gap)-2, 450)
 d.rounded_rectangle((70, 705, 1130, 785), 16, fill=(15, 45, 52))
-d.text((100, 727), "Cheapest legitimate SOC 2: tight scope + readiness first", font=f("Inter-Bold", 27), fill=TEAL)
+d.text((100, 727), "Startups: around $5K all-in, cloud assessment included", font=f("Inter-Bold", 27), fill=TEAL)
 brand(im, d, W, H); save(im, "soc-2-cost-who-you-pay")
 
 # 2. Cloud security assessment flow
