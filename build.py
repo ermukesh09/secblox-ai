@@ -1012,7 +1012,7 @@ ADS_PRIVACY += ("<h2>Booking calls</h2><p>Calls are scheduled through Cal.com, w
                 "<h2>Email sign-ups</h2><p>Email addresses entered in our SOC 2 readiness checklist are stored with Brevo, our email service provider, "
                 "under its own privacy policy. We use them to send your results and occasional SOC 2 guidance; every email includes an unsubscribe link, "
                 "and you can ask us to delete your address at any time.</p>")
-PAGES["/privacy-policy/"] = page("/privacy-policy/", "Privacy Policy | Secblox",
+PAGES["/privacy-policy/"] = page("/privacy-policy/", "Privacy Policy: How Secblox Uses Your Data | Secblox",
  "How Secblox handles personal information shared through this website, our booking calendar, Google Ads measurement and email, and how to contact us.",
  f'''<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}<h1>Privacy Policy</h1><p class="lead">Last updated: {TODAY}</p></div></div>
 <section><div class="wrap prose">
@@ -1027,7 +1027,7 @@ PAGES["/privacy-policy/"] = page("/privacy-policy/", "Privacy Policy | Secblox",
 
 # ---------------- TERMS OF SERVICE ----------------
 TERMS_UPDATED = "4 December 2026"
-PAGES["/terms-of-service/"] = page("/terms-of-service/", "Terms of Service | Secblox",
+PAGES["/terms-of-service/"] = page("/terms-of-service/", "Terms of Service for the Secblox Website | Secblox",
  "The terms that apply when you use the Secblox website, free SOC 2 readiness checklist, guides and booking calendar, and how client engagements are governed.",
  f'''<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}<h1>Terms of Service</h1><p class="lead">Last updated: {TERMS_UPDATED}</p></div></div>
 <section><div class="wrap prose">
@@ -1156,6 +1156,13 @@ PILLARS = ["/soc-2-compliance/", "/ai-governance/", "/iso-42001/", "/soc-2-for-a
 
 FULL_STANDARD_FROM = "2026-12-07"
 
+def wrap_tables(html):
+    """Wrap any <table> not already inside .table-wrap so wide tables scroll on phones instead of widening the page."""
+    html = re.sub(r'(?<!<div class="table-wrap">)(<table\b.*?</table>)', r'<div class="table-wrap">\1</div>', html, flags=re.S)
+    # Markdown checklists ("- [ ] item") render as literal "[ ]"; show a checkbox glyph instead
+    return html.replace("<li>[ ] ", '<li><span class="cb" aria-hidden="true">&#9744;</span> ')
+
+
 def validate_content():
     errs = []; warns = []
     for p in POSTS:
@@ -1225,10 +1232,10 @@ def build():
     for path, content in PAGES.items():
         d = OUT + path
         os.makedirs(d, exist_ok=True)
-        open(d + "index.html", "w").write(content)
+        open(d + "index.html", "w").write(wrap_tables(content))
     for path, content in LANDING.items():  # ad landing pages: built but kept out of sitemap/llms/IndexNow
         os.makedirs(OUT + path, exist_ok=True)
-        open(OUT + path + "index.html", "w").write(content)
+        open(OUT + path + "index.html", "w").write(wrap_tables(content))
     for old, new in REDIRECTS.items():
         os.makedirs(OUT + old, exist_ok=True)
         open(OUT + old + "index.html", "w").write(redirect_page(new))

@@ -29,7 +29,7 @@ img,svg{max-width:100%;display:block}
 .btn-primary:hover{box-shadow:0 8px 30px rgba(62,230,196,.3)}
 .btn-ghost{border:1px solid var(--line);color:var(--text)!important}
 .btn-ghost:hover{border-color:var(--accent)}
-.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:8px 12px;font-size:15px;cursor:pointer}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:8px 14px;min-height:44px;min-width:44px;font-size:15px;cursor:pointer}
 
 /* hero */
 .hero{padding:96px 0 72px;background:radial-gradient(900px 400px at 80% -10%,rgba(124,140,255,.18),transparent),radial-gradient(700px 360px at 10% 0,rgba(62,230,196,.12),transparent)}
@@ -141,3 +141,4 @@ footer a{color:var(--muted)}footer a:hover{color:var(--accent)}
 .card-img{display:block;max-width:none;width:calc(100% + 56px);height:auto;aspect-ratio:1200/630;object-fit:cover;margin:-28px -28px 18px;border-radius:var(--radius) var(--radius) 0 0;border-bottom:1px solid var(--line)}
 .prose img{display:block;max-width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin:26px 0 8px}
 .prose img + em,.prose p > img + em{display:block;font-size:13.5px;color:var(--muted);margin-bottom:22px}
+.cb{color:var(--accent);margin-right:4px}

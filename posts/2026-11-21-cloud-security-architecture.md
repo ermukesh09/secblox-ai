@@ -90,4 +90,4 @@ Yes. The core ideas — verify every request, use strong identity rather than ne
 
 The principles carry over directly. Azure uses management groups, subscriptions, Entra ID and Azure Policy; Google Cloud uses folders, projects, organisation policies and Cloud Identity. The service names change, but the layers are the same.
 
-Related: [cloud security assessment checklist](/blog/cloud-security-assessment-checklist/), [AWS security assessment checklist](/blog/aws-security-assessment/) and [cloud security posture management for startups](/blog/cloud-security-posture-management/). See our [cloud security assessment and consulting service](/services/cloud-security-assessment/) or [book a free scoping call](/contact/).
+Related: [cloud security assessment checklist](/blog/cloud-security-assessment-checklist/), [AWS security assessment checklist](/blog/aws-security-assessment/) and [cloud security posture management for startups](/blog/cloud-security-posture-management/). See our [cloud security assessment services for SaaS companies and startups](/services/cloud-security-assessment/) or [book a free scoping call](/contact/).

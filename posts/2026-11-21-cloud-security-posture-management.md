@@ -1,6 +1,6 @@
 ---
 title: Cloud Security Posture Management for Startups
-description: Cloud security posture management (CSPM) for startups: what it checks, native AWS, Azure and GCP options, when to buy a platform, and how it supports SOC 2.
+description: Cloud security posture management (CSPM) for startups: what a posture review checks on AWS, Azure and GCP, native tools vs platforms, and SOC 2 evidence.
 date: 2026-11-21
 updated: 2026-11-21
 tags: cloud security, CSPM, AWS, SOC 2
@@ -114,4 +114,4 @@ Native tools are billed by usage — for AWS, mostly per security check and per 
 
 No. CSPM checks configuration against rules. An assessment adds architecture review and prioritisation, and a penetration test shows what an attacker could actually do. They work best together, with CSPM running continuously in between.
 
-Related: [cloud security compliance for SaaS](/blog/cloud-security-compliance/) and [cloud security architecture for SaaS startups](/blog/cloud-security-architecture/). See our [cloud security assessment and consulting service](/services/cloud-security-assessment/) or [book a free scoping call](/contact/).
+Related: [cloud security compliance for SaaS](/blog/cloud-security-compliance/) and [cloud security architecture for SaaS startups](/blog/cloud-security-architecture/). Need a hand? See our [cloud security assessment services](/services/cloud-security-assessment/) for a one-off posture review, or [book a free scoping call](/contact/).
