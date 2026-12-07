@@ -242,7 +242,7 @@ f'''<section class="hero"><div class="wrap">
 soc_faqs = [
  ("What is the difference between SOC 2 Type I and Type II?", "A Type I report assesses whether your controls are suitably designed at a single point in time. A Type II report tests whether those controls operated effectively over an observation period, usually 3 to 12 months. Most enterprise buyers ultimately expect Type II."),
  ("Which Trust Services Criteria do we need?", "Security (the Common Criteria) is mandatory. Availability, Confidentiality, Processing Integrity and Privacy are optional and should be added only when customers or contracts require them. We help you scope this so you don't audit more than you need."),
- ("How much does SOC 2 cost?", "Total cost depends on company size, scope and tooling, and breaks down into the audit fee, compliance automation software, consulting and any security tooling gaps. On the scoping call we give you a realistic range for your situation."),
+ ("How much does SOC 2 cost?", "For most early-stage startups, SOC 2 with Secblox comes to around $5,000 all-in: readiness from $2,500, the CPA audit fee (from about $1,500 to $10,000 through the audit firms we work with, paid directly to the firm), a penetration test and a cloud security assessment. Wider scopes are quoted as a fixed fee after a free scoping call. Only a licensed CPA firm issues the SOC 2 report."),
  ("Is SOC 2 a certification?", "No. SOC 2 is an attestation report issued by a licensed CPA firm under AICPA standards. There is no SOC 2 'certificate' — you receive a report describing your system and the auditor's opinion on your controls."),
  ("Do we need a compliance automation platform?", "Not always. Compliance automation platforms save significant evidence effort for most SaaS teams, but very early-stage companies can sometimes start lighter. We recommend what fits your budget and stage."),
 ]
@@ -278,6 +278,17 @@ f'''<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}<span class="eyebrow"
 <p>We help you select an auditor, write the system description, respond to evidence requests and remediate exceptions before they reach the report.</p>
 <h3>6. Renewals</h3>
 <p>SOC 2 is annual. We run year-over-year renewals, annual BCP/DR tests, access reviews and risk assessments so your program stays healthy.</p>
+
+<h2>How much does SOC 2 cost with Secblox?</h2>
+<p><strong>For most early-stage startups, around $5,000 all-in, with no hassle.</strong> That covers readiness, the CPA audit, a penetration test and a cloud security assessment.</p>
+<div class="table-wrap"><table><thead><tr><th>What</th><th>Price</th><th>Paid to</th></tr></thead><tbody>
+<tr><td>SOC 2 readiness and implementation</td><td>From $2,500</td><td>Secblox</td></tr>
+<tr><td>CPA audit fee (through the audit firms we work with)</td><td>From about $1,500 to $10,000</td><td>The CPA firm, directly</td></tr>
+<tr><td>Penetration test of your SOC 2 scope, with retest</td><td>Included</td><td>Secblox</td></tr>
+<tr><td>Cloud security assessment (AWS, Azure or Google Cloud)</td><td>Included in the startup budget</td><td>Secblox</td></tr>
+<tr><td><strong>Typical early-stage startup total</strong></td><td><strong>Around $5,000 all-in</strong></td><td></td></tr>
+</tbody></table></div>
+<p>Wider scopes, more Trust Services Criteria or bigger teams are quoted as a fixed fee after a free scoping call. Secblox works with the audit firm and coordinates the audit; only a licensed CPA firm issues the SOC 2 report. For the full breakdown, see <a href="/blog/soc-2-cost-for-startups/">SOC 2 cost for startups</a>.</p>
 
 <h2>Typical SOC 2 timeline</h2>
 <ul><li><strong>Weeks 1–2:</strong> scoping, gap assessment, tooling setup</li>
@@ -509,7 +520,7 @@ f'''<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}<span class="eyebrow"
 <tr><td>Standalone pen test</td><td>From $1,000, depending on scope</td><td>Same test, report and retest, for teams already working with another advisor</td></tr>
 <tr><td>Add cloud security assessment</td><td>From $1,500, depending on scope</td><td>Full configuration review of AWS, Azure or Google Cloud. See <a href="/services/cloud-security-assessment/">cloud security assessment</a>.</td></tr>
 </tbody></table>
-<p>The price depends on how many apps, APIs, user roles and cloud accounts are in scope. Every quote is a fixed fee agreed before testing starts. The CPA firm's SOC 2 audit fee is always separate; Secblox prepares you for the audit and works with the audit firm, but only a licensed CPA firm issues the report. For the full budget picture, see <a href="/blog/soc-2-cost-for-startups/">SOC 2 cost for startups</a>.</p>
+<p>The price depends on how many apps, APIs, user roles and cloud accounts are in scope. Every quote is a fixed fee agreed before testing starts. The CPA firm's SOC 2 audit fee is paid directly to the audit firm (about $1,500 to $10,000 through the firms we work with), and most early-stage startups land around $5,000 all-in for readiness, the audit, the pen test and a cloud security assessment. Secblox prepares you for the audit and works with the audit firm, but only a licensed CPA firm issues the report. For the full budget picture, see <a href="/blog/soc-2-cost-for-startups/">SOC 2 cost for startups</a>.</p>
 
 <h2>In practice</h2>
 <p>We do the testing ourselves. Our principal consultant runs the test, not a subcontractor, and he is the same person who takes SaaS companies through SOC 2 from readiness to report and through yearly renewals, mostly on AWS. That is why scope rarely goes wrong: the test is built from the system description the auditor will read, so nothing in scope gets missed and nothing out of scope gets paid for.</p>
@@ -617,6 +628,7 @@ cloud_faqs = [
  ("What access do you need?", "Read-only access through a dedicated, time-limited role that is removed when the assessment ends. No write access or long-lived keys are needed for the review."),
  ("Do you only assess, or do you also fix?", "Both. Cloud security consulting continues after the report if you want it: hands-on remediation, posture management set-up, architecture changes and evidence for your SOC 2 audit."),
  ("Do we need a commercial cloud security platform?", "Often not at first. For a startup on one cloud provider, the native tools — AWS Security Hub CSPM, Microsoft Defender for Cloud or Google Security Command Center — usually cover the baseline. We help you decide when a platform is worth the cost."),
+ ("How much does a cloud security assessment cost?", "From $1,500 on its own, depending on scope. For startups doing SOC 2 with Secblox it is included in a budget of around $5,000 all-in, which also covers readiness, the CPA audit fee and a penetration test."),
  ("How does this help with SOC 2?", "Most SOC 2 security controls for a cloud-native company live in the cloud: access, logging, encryption, change management and backups. Every finding is mapped to the SOC 2 criteria it affects, so fixing it also closes audit gaps."),
 ]
 fh, fs = faq_block(cloud_faqs)
@@ -653,6 +665,8 @@ f'''<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}<span class="eyebrow"
 <li><strong>Cloud security compliance</strong> — controls mapped to SOC 2, ISO 27001 and GDPR, with evidence collected automatically.</li></ul>
 <h2>Deliverables</h2>
 <p>A prioritised findings report with remediation steps, a target architecture, a SOC 2 control mapping and a re-test letter — plus hands-on remediation support if you want it. See also our <a href="/services/penetration-testing/">penetration testing</a> and <a href="/soc-2-compliance/">SOC 2 compliance</a> services.</p>
+<h2>How much does a cloud security assessment cost?</h2>
+<p>A standalone cloud security assessment starts <strong>from $1,500</strong>, depending on the number of accounts, subscriptions or projects and the providers in scope. If Secblox is preparing you for SOC 2, it is part of the startup budget: most early-stage startups get SOC 2 readiness, the CPA audit, a penetration test and a cloud security assessment for around $5,000 all-in. See <a href="/soc-2-compliance/">SOC 2 compliance</a>.</p>
 <h2>Cloud security guides</h2>
 <ul><li><a href="/blog/cloud-security-assessment-checklist/">Cloud security assessment checklist (AWS, Azure, Google Cloud)</a></li>
 <li><a href="/blog/aws-security-assessment/">AWS security assessment: checklist and process</a></li>
@@ -1070,7 +1084,7 @@ LANDING["/lp/soc-2-readiness/"] = landing("/lp/soc-2-readiness/",
  "Get audit-ready for SOC 2 with hands-on help: gap assessment, policies, controls and auditor support. Book a free 30-minute scoping call.",
  "SOC 2 readiness & implementation",
  "Get <em>SOC 2-ready</em> without slowing your roadmap.",
- "A customer is asking for your SOC 2 report. We handle SOC 2 readiness and implementation for SaaS startups: we scope it, close the gaps, implement the controls with your team and walk you through the audit — so you can answer “yes” and close the deal.",
+ "A customer is asking for your SOC 2 report. We handle SOC 2 readiness and implementation for SaaS startups: we scope it, close the gaps, implement the controls with your team and walk you through the audit — so you can answer “yes” and close the deal. <strong>Most early-stage startups: around $5K all-in, including the CPA audit, a pen test and a cloud security assessment.</strong>",
  [("Clear scope", "System boundary, Trust Services Criteria and in-scope tools agreed in week one."),
   ("Gap assessment", "A prioritised list of what's missing, with effort estimates — no guesswork."),
   ("Right-sized policies", "A complete policy set written for how your team actually works."),
@@ -1083,7 +1097,7 @@ LANDING["/lp/soc-2-readiness/"] = landing("/lp/soc-2-readiness/",
   ("Renewal", "Recurring controls kept running year after year.")],
  WHY,
  [("How long does SOC 2 take?", "Readiness for a typical SaaS startup takes about 6–10 weeks. A first Type II report usually follows a 3-month or longer observation window."),
-  ("What does it cost?", "It depends on scope, team size and how much is already in place. On the call we give you a realistic range for your situation."),
+  ("What does it cost?", "For most early-stage startups, around $5,000 all-in: readiness from $2,500, the CPA audit fee (about $1,500 to $10,000 through the audit firms we work with, paid directly to the firm), a penetration test and a cloud security assessment. Bigger scopes get a fixed quote after the call."),
   ("Do we need a compliance automation platform?", "Usually it helps, but not always. We are platform-agnostic and recommend what fits your stage and budget."),
   ("We use AI or LLMs in our product. Is that a problem?", "No — but AI components sit inside your SOC 2 scope. We cover model-provider reviews, prompt change management and data isolation as part of readiness.")])
 
