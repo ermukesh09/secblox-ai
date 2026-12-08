@@ -142,3 +142,10 @@ footer a{color:var(--muted)}footer a:hover{color:var(--accent)}
 .prose img{display:block;max-width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin:26px 0 8px}
 .prose img + em,.prose p > img + em{display:block;font-size:13.5px;color:var(--muted);margin-bottom:22px}
 .cb{color:var(--accent);margin-right:4px}
+#sbx-cb{position:fixed;left:16px;right:16px;bottom:16px;z-index:999;max-width:760px;margin:0 auto;background:var(--card,#111a2e);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#sbx-cb p{margin:0;font-size:14px;color:var(--muted);flex:1 1 320px}
+#sbx-cb p a{text-decoration:underline}
+#sbx-cb div{display:flex;gap:10px}
+#sbx-cb .btn{min-height:44px;padding:10px 18px}
+#sbx-cb #sbx-cb-no{background:transparent;color:var(--text);border:1px solid var(--line)}
+.layout>*{min-width:0}

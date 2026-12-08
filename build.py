@@ -11,7 +11,8 @@ SITE = {
     "booking": "https://cal.com/mukesh-bhakar-vzmbyl/30min",  # Cal.com booking page
     "linkedin": "https://www.linkedin.com/company/secblox",
     "linkedin_personal": "https://www.linkedin.com/in/mukeshbhakar/",
-    "profiles": ["https://clutch.co/profile/secblox"],  # add GoodFirms/Crunchbase/Sortlist once confirmed live
+    "profiles": ["https://clutch.co/profile/secblox", "https://www.goodfirms.co/company/secblox", "https://www.crunchbase.com/organization/secblox",
+                 "https://www.sortlist.com/agency/secblox", "https://wellfound.com/company/secblox"],  # directory profiles (live 9 Dec 2026)
     "indexnow_key": "2a4b273c96120af49169c533023737c6",  # IndexNow key (public by design; served at /<key>.txt)  # <-- your LinkedIn
     "tagline": "SOC 2 & AI Governance for SaaS and AI Companies",
     # Google Ads conversion tracking — leave blank to disable all tracking.
@@ -57,7 +58,7 @@ def page(path, title, desc, body, schema=None, crumbs=None, ptype="WebPage", noi
     yr = datetime.date.today().year
     if minimal:
         footer_html = (f'<footer><div class="wrap"><div class="copy" style="border-top:0;padding-top:0"><span>© {yr} Secblox · '
-                       f'<a href="mailto:{SITE["email"]}">{SITE["email"]}</a></span><span><a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms-of-service/">Terms</a> · '
+                       f'<a href="mailto:{SITE["email"]}">{SITE["email"]}</a></span><span><a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms-of-service/">Terms</a> · <a href="#cookie-settings">Cookie settings</a> · '
                        f'<a href="{SITE["linkedin"]}" rel="noopener">LinkedIn</a></span></div></div></footer>')
     else:
         footer_html = f'''<footer><div class="wrap">
@@ -67,7 +68,7 @@ def page(path, title, desc, body, schema=None, crumbs=None, ptype="WebPage", noi
 <div><h3 class="fh">Frameworks</h3><ul><li><a href="/ai-governance/#nist-ai-rmf">NIST AI RMF</a></li><li><a href="/ai-governance/#eu-ai-act">EU AI Act</a></li><li><a href="/iso-42001/">ISO/IEC 42001</a></li><li><a href="/soc-2-compliance/#trust-services-criteria">SOC 2 TSC</a></li></ul></div>
 <div><h3 class="fh">Company</h3><ul><li><a href="/mukesh-bhakar/">About Mukesh Bhakar</a></li><li><a href="/blog/">Blog</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/terms-of-service/">Terms of Service</a></li><li><a href="mailto:{SITE["email"]}">{SITE["email"]}</a></li><li><a href="{SITE["linkedin"]}" rel="noopener">LinkedIn</a></li><li><a href="https://clutch.co/profile/secblox" rel="noopener">Secblox on Clutch</a></li></ul></div>
 </div>
-<div class="copy"><span>© {yr} Secblox. All rights reserved.</span><span>SOC 2 · ISO/IEC 42001 · NIST AI RMF · EU AI Act</span></div>
+<div class="copy"><span>© {yr} Secblox. All rights reserved. · <a href="#cookie-settings">Cookie settings</a></span><span>SOC 2 · ISO/IEC 42001 · NIST AI RMF · EU AI Act</span></div>
 </div></footer>'''
     d = SITE["domain"]; url = d + path
     graph = [org_schema(), {"@type": "WebSite", "@id": d + "/#website", "url": d + "/", "name": SITE["name"],
@@ -146,7 +147,20 @@ def tracking_head():
     ga_js = f"'{ga}'" if ga else "null"
     configs = "".join(f"gtag('config','{i}');" for i in (ga, aw) if i)
     return f"""<script async src="https://www.googletagmanager.com/gtag/js?id={first}"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());{configs}
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}
+var SBX_EEA=['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+gtag('consent','default',{{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:SBX_EEA,wait_for_update:500}});
+gtag('consent','default',{{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'}});
+var sbxC=null;try{{sbxC=localStorage.getItem('sbx_consent');}}catch(e){{}}
+function sbxConsent(v){{var g=v==='granted'?'granted':'denied';gtag('consent','update',{{ad_storage:g,ad_user_data:g,ad_personalization:g,analytics_storage:g}});try{{localStorage.setItem('sbx_consent',g);}}catch(e){{}}var b=document.getElementById('sbx-cb');if(b)b.remove();}}
+if(sbxC)gtag('consent','update',{{ad_storage:sbxC,ad_user_data:sbxC,ad_personalization:sbxC,analytics_storage:sbxC}});
+function sbxBanner(){{if(document.getElementById('sbx-cb'))return;var d=document.createElement('div');d.id='sbx-cb';d.setAttribute('role','dialog');d.setAttribute('aria-label','Cookie consent');
+d.innerHTML='<p>We use cookies for analytics and to measure our ads. Accept them, or reject and we will only use what the site needs to work. <a href="/privacy-policy/">Privacy policy</a></p><div><button type="button" class="btn btn-ghost" id="sbx-cb-no">Reject</button><button type="button" class="btn btn-primary" id="sbx-cb-yes">Accept</button></div>';
+document.body.appendChild(d);document.getElementById('sbx-cb-yes').onclick=function(){{sbxConsent('granted');}};document.getElementById('sbx-cb-no').onclick=function(){{sbxConsent('denied');}};}}
+var sbxTz='';try{{sbxTz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}}catch(e){{}}
+if(!sbxC&&/^(Europe|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe))/.test(sbxTz))document.addEventListener('DOMContentLoaded',sbxBanner);
+document.addEventListener('click',function(e){{if(e.target.closest&&e.target.closest('a[href="#cookie-settings"]')){{e.preventDefault();sbxBanner();}}}});
+gtag('js',new Date());{configs}
 window.SBX_CONV={{click:{click},book:{book},ga:{ga_js}}};
 function sbxGA(n,p){{try{{if(SBX_CONV.ga)gtag('event',n,Object.assign({{send_to:SBX_CONV.ga}},p||{{}}));}}catch(e){{}}}}
 var sbxClicked=false;document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[href*="cal.com/"],a[href="#book"]');if(a&&!sbxClicked){{sbxClicked=true;if(SBX_CONV.click)gtag('event','conversion',{{send_to:SBX_CONV.click}});sbxGA('book_call_click',{{link_text:(a.textContent||'').trim().slice(0,60),link_type:a.getAttribute('href')==='#book'?'on_page_calendar':'cal_com'}});}}}});</script>"""
@@ -240,17 +254,19 @@ f'''<section class="hero"><div class="wrap">
 
 # ---------------- SOC 2 ----------------
 soc_faqs = [
- ("What is the difference between SOC 2 Type I and Type II?", "A Type I report assesses whether your controls are suitably designed at a single point in time. A Type II report tests whether those controls operated effectively over an observation period, usually 3 to 12 months. Most enterprise buyers ultimately expect Type II."),
+ ("What is the difference between SOC 2 Type 1 and Type 2?", "A Type 1 report assesses whether your controls are suitably designed at a single point in time. A Type 2 report tests whether those controls operated effectively over an observation period, commonly 3, 6 or 12 months. Many enterprise buyers ultimately expect Type 2."),
  ("Which Trust Services Criteria do we need?", "Security (the Common Criteria) is mandatory. Availability, Confidentiality, Processing Integrity and Privacy are optional and should be added only when customers or contracts require them. We help you scope this so you don't audit more than you need."),
  ("How much does SOC 2 cost?", "For most early-stage startups, SOC 2 with Secblox comes to around $5,000 all-in: readiness from $2,500, the CPA audit fee (from about $1,500 to $10,000 through the audit firms we work with, paid directly to the firm), a penetration test and a cloud security assessment. Wider scopes are quoted as a fixed fee after a free scoping call. Only a licensed CPA firm issues the SOC 2 report."),
+ ("What does a SOC 2 compliance consultant do?", "A SOC 2 compliance consultant prepares your company for the audit: scoping, gap assessment, implementing controls, writing policies, setting up evidence collection and supporting you through fieldwork. The consultant does not perform the audit; only a licensed CPA firm issues the SOC 2 report."),
+ ("How do I choose a SOC 2 consultant?", "Look for hands-on implementation rather than advice only, a tool-agnostic approach, a clear line between readiness work and the CPA audit, scope and price in writing, real experience on your cloud (AWS, Azure or Google Cloud) and a plan for renewals. Our <a href=\"/blog/soc-2-consultant-vs-compliance-platform/\">SOC 2 consultant checklist</a> covers each point."),
  ("Is SOC 2 a certification?", "No. SOC 2 is an attestation report issued by a licensed CPA firm under AICPA standards. There is no SOC 2 'certificate' — you receive a report describing your system and the auditor's opinion on your controls."),
  ("Do we need a compliance automation platform?", "Not always. Compliance automation platforms save significant evidence effort for most SaaS teams, but very early-stage companies can sometimes start lighter. We recommend what fits your budget and stage."),
 ]
 fh, fs = faq_block(soc_faqs)
-PAGES["/soc-2-compliance/"] = page("/soc-2-compliance/", "SOC 2 Compliance & Audit Readiness Consulting | Secblox",
- "SOC 2 consulting and audit preparation for SaaS and AI startups: gap assessment, controls, policies, evidence and audit support for Type I and II.",
-f'''<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}<span class="eyebrow">SOC 2 Type I & Type II</span><h1>SOC 2 compliance consulting, <em>done with you</em> — not just for you.</h1>
-<p class="lead">From your first gap assessment to a clean Type II report and every renewal after. We implement the controls, build the evidence trail and manage the auditor.</p>
+PAGES["/soc-2-compliance/"] = page("/soc-2-compliance/", "SOC 2 Compliance Consultant & Readiness Services | Secblox",
+ "Hands-on SOC 2 compliance consultant for SaaS and AI startups: readiness consulting, gap assessment, controls, evidence and audit support for Type 1 and 2.",
+f'''<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}<span class="eyebrow">SOC 2 Type 1 & Type 2</span><h1>SOC 2 compliance consultant for SaaS and AI startups: <em>done with you</em>, not just for you.</h1>
+<p class="lead">From your first gap assessment to a clean Type 2 report and every renewal after. We implement the controls, build the evidence trail and manage the auditor.</p>
 <div class="cta-row"><a class="btn btn-primary" href="{SITE["booking"]}" target="_blank" rel="noopener">Get a SOC 2 scoping call</a></div></div></div>
 <section><div class="wrap layout"><article class="prose">
 <h2>What is SOC 2?</h2>
@@ -265,7 +281,10 @@ f'''<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}<span class="eyebrow"
 <tr><td><strong>Privacy</strong></td><td>Collection, use and disposal of personal information</td><td>Optional</td></tr>
 </tbody></table></div>
 
-<h2>Our SOC 2 engagement</h2>
+<h2>What does a SOC 2 consultant do?</h2>
+<p>A SOC 2 consultant gets your company ready for the audit: scoping the report, finding the gaps, implementing the missing controls, writing policies that match how you work, setting up evidence collection and supporting you through fieldwork. The consultant does not perform the audit. Only a licensed CPA firm can examine your controls and issue the SOC 2 report, and Secblox works alongside the audit firm you choose. For how a consultant compares with buying a compliance platform, see <a href="/blog/soc-2-consultant-vs-compliance-platform/">SOC 2 consultant vs compliance platform</a>.</p>
+
+<h2>Our SOC 2 readiness consulting service</h2>
 <h3>1. Scoping and gap assessment</h3>
 <p>We define your system boundary, in-scope infrastructure, people and vendors, select the right Trust Services Criteria and produce a prioritized remediation plan.</p>
 <h3>2. Policies and procedures</h3>
@@ -290,11 +309,8 @@ f'''<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}<span class="eyebrow"
 </tbody></table></div>
 <p>Wider scopes, more Trust Services Criteria or bigger teams are quoted as a fixed fee after a free scoping call. Secblox works with the audit firm and coordinates the audit; only a licensed CPA firm issues the SOC 2 report. For the full breakdown, see <a href="/blog/soc-2-cost-for-startups/">SOC 2 cost for startups</a>.</p>
 
-<h2>Typical SOC 2 timeline</h2>
-<ul><li><strong>Weeks 1–2:</strong> scoping, gap assessment, tooling setup</li>
-<li><strong>Weeks 3–8:</strong> policy rollout and control implementation</li>
-<li><strong>Weeks 8–10:</strong> Type I audit (optional)</li>
-<li><strong>Months 3–9:</strong> Type II observation window and audit</li></ul>
+<h2>How long does SOC 2 take?</h2>
+<p>Most startups should plan about 3–6 months from kickoff to a SOC 2 Type 1 report and 6–12 months or more to a first Type 2 report. Readiness usually takes 1–2 months and fixing gaps 1–6 months, depending on how much is already in place. The Type 2 observation window is commonly 3, 6 or 12 months. See <a href="/blog/how-long-does-soc-2-take/">how long SOC 2 takes</a> for the phase-by-phase timeline.</p>
 
 <h2>Building an AI product?</h2>
 <p>LLM features, RAG pipelines and AI agents add audit questions that a standard SaaS SOC 2 doesn't cover. See <a href="/soc-2-for-ai-companies/">SOC 2 for AI companies</a> for the extra controls and what auditors ask.</p>
@@ -315,7 +331,7 @@ f'''<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}<span class="eyebrow"
 <h2>Frequently asked questions</h2>
 {fh}
 </article>{aside()}</div></section>{cta()}''',
- schema=[fs, service_schema("SOC 2 Compliance Consulting", "SOC 2 Type I and Type II readiness, implementation and audit support.", "/soc-2-compliance/", "Compliance consulting")],
+ schema=[fs, service_schema("SOC 2 Compliance Consulting", "SOC 2 compliance consultant for SaaS and AI startups: Type 1 and Type 2 readiness consulting, implementation and audit support.", "/soc-2-compliance/", "Compliance consulting")],
  crumbs=[("/soc-2-compliance/", "SOC 2 Compliance")])
 
 # ---------------- AI GOVERNANCE ----------------
@@ -1007,6 +1023,8 @@ ADS_PRIVACY = ("<h2>Advertising and analytics</h2><p>We use Google Ads conversio
                "When you visit from an ad, Google may set cookies and process technical data such as your IP address, browser and the pages you view, "
                "under Google's own privacy policy. We see aggregated results, not your identity. You can manage ad personalisation at "
                "<a href=\"https://adssettings.google.com\" rel=\"noopener\">adssettings.google.com</a> or block cookies in your browser.</p>"
+               "<h2>Cookie choices</h2><p>We also use Google Analytics to understand how the site is used. Visitors in the UK, the EU and the EEA are asked to accept or reject "
+               "analytics and advertising cookies, and these stay off until you accept. You can change your choice at any time through the \"Cookie settings\" link at the bottom of every page.</p>"
                if SITE["google_ads_id"] else "<p>This site does not use tracking cookies or third-party analytics.</p>")
 ADS_PRIVACY += ("<h2>Booking calls</h2><p>Calls are scheduled through Cal.com, which processes the details you enter when booking "
                 "under its own privacy policy.</p>"
