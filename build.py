@@ -23,7 +23,7 @@ SITE = {
 }
 OUT = "site"
 TODAY = datetime.date.today().isoformat()
-PAGES_UPDATED = "2026-12-07"  # bump when service/static page content changes (used in sitemap + schema)
+PAGES_UPDATED = "2026-12-09"  # bump when service/static page content changes (used in sitemap + schema)
 
 NAV = [("/soc-2-compliance/", "SOC 2"), ("/ai-governance/", "AI Governance"),
        ("/services/penetration-testing/", "Pen Testing"), ("/services/cloud-security-assessment/", "Cloud Security"),
@@ -43,9 +43,9 @@ def org_schema():
         "knowsAbout": ["SOC 2", "GRC", "Governance, risk and compliance", "GDPR", "AI governance", "ISO/IEC 42001", "NIST AI RMF", "EU AI Act", "AI risk management",
                        "Cloud security", "Cloud security architecture", "Cloud security posture management", "AWS security", "Azure security", "Google Cloud security", "Penetration testing", "Compliance automation"],
         "founder": {"@type": "Person", "@id": d + "/#mukesh", "name": "Mukesh Bhakar", "url": d + "/mukesh-bhakar/", "jobTitle": "Founder & Principal Consultant"},
-        "legalName": "Secblox LLP", "foundingDate": "2022-12",
+        "legalName": "Secblox Private Limited", "foundingDate": "2022-12",
         "address": {"@type": "PostalAddress", "streetAddress": "CASA 10, Vaishali Nagar", "addressLocality": "Jaipur",
-                    "addressRegion": "Rajasthan", "addressCountry": "IN"},
+                    "addressRegion": "Rajasthan", "postalCode": "302041", "addressCountry": "IN"},
         "sameAs": [SITE["linkedin"]] + SITE["profiles"],
     }
 
@@ -1027,13 +1027,13 @@ PAGES["/privacy-policy/"] = page("/privacy-policy/", "Privacy Policy: How Secblo
 </div></section>''', crumbs=[("/privacy-policy/", "Privacy Policy")])
 
 # ---------------- TERMS OF SERVICE ----------------
-TERMS_UPDATED = "4 December 2026"
+TERMS_UPDATED = "9 December 2026"
 PAGES["/terms-of-service/"] = page("/terms-of-service/", "Terms of Service for the Secblox Website | Secblox",
  "The terms that apply when you use the Secblox website, free SOC 2 readiness checklist, guides and booking calendar, and how client engagements are governed.",
  f'''<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}<h1>Terms of Service</h1><p class="lead">Last updated: {TERMS_UPDATED}</p></div></div>
 <section><div class="wrap prose">
 <p>These terms apply to your use of secblox.io (the "site"), including our guides, the free SOC 2 readiness checklist and our booking calendar. By using the site you agree to them. If you do not agree, please do not use the site.</p>
-<h2>Who we are</h2><p>The site is operated by Secblox LLP ("Secblox", "we", "us"), CASA 10, Vaishali Nagar, Jaipur, Rajasthan, India. Contact: <a href="mailto:{SITE["email"]}">{SITE["email"]}</a>.</p>
+<h2>Who we are</h2><p>The site is operated by Secblox Private Limited ("Secblox", "we", "us"), CASA 10, Vaishali Nagar, Jaipur, Rajasthan 302041, India. Contact: <a href="mailto:{SITE["email"]}">{SITE["email"]}</a>.</p>
 <h2>Information on this site is general guidance</h2><p>Our guides, checklists, templates and other content are general information about security and compliance. They are not legal advice and not professional advice for your specific situation. Frameworks, regulations and audit practice change, so content may become out of date. Please speak to us, your auditor or your legal counsel before relying on it for a decision.</p>
 <h2>SOC 2 reports and certifications</h2><p>Secblox prepares companies for audits and certifications and supports them during the audit. We do not issue SOC 2 reports — only licensed CPA firms can perform SOC 2 examinations and issue reports. Likewise, ISO/IEC 42001 certificates are issued by accredited certification bodies, not by Secblox. We cannot guarantee any audit or certification outcome.</p>
 <h2>Free SOC 2 readiness checklist</h2><p>The checklist is a self-assessment that gives an indicative score based only on your answers. It is not an audit, an attestation or a statement that you meet any standard. Your answers stay in your browser; the email address you enter is handled as described in our <a href="/privacy-policy/">Privacy Policy</a>.</p>
