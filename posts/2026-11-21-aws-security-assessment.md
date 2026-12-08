@@ -61,7 +61,7 @@ AWS provides strong native tooling, and it's usually the cheapest place to start
 - **AWS Config** — records configuration changes and evaluates rules.
 - **Amazon Inspector** — vulnerability scanning for instances, containers and Lambda functions.
 
-Tools find misconfigurations. They don't decide whether a permission is actually needed, whether your recovery plan would work, or which finding matters most for your business — that's the expert part of the assessment.
+Tools find misconfigurations. They don't decide whether a permission is actually needed, whether your recovery plan would work, or which finding matters most for your business — that's the expert part of the assessment. Our guide to [cloud security assessment tools](/blog/cloud-security-assessment-tools/) compares the free native options on AWS, Azure and Google Cloud with paid platforms.
 
 ## Can you penetration test AWS?
 

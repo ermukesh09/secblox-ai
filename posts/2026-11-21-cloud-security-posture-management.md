@@ -54,7 +54,7 @@ Commercial cloud security platforms add things the native tools do less well: on
 | A dedicated security team that will triage daily | A platform can pay for itself in saved analyst time |
 | No one assigned to review findings | Neither — fix ownership first |
 
-The honest answer for most early-stage SaaS companies is native first. The tool you already pay for, switched on everywhere and actually reviewed, beats an expensive platform that nobody has time to use.
+The honest answer for most early-stage SaaS companies is native first. The tool you already pay for, switched on everywhere and actually reviewed, beats an expensive platform that nobody has time to use. For what is free on each provider, see [cloud security assessment tools](/blog/cloud-security-assessment-tools/).
 
 ## How do you set up CSPM on AWS?
 

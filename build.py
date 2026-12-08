@@ -669,6 +669,7 @@ f'''<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}<span class="eyebrow"
 <p>A standalone cloud security assessment starts <strong>from $1,500</strong>, depending on the number of accounts, subscriptions or projects and the providers in scope. If Secblox is preparing you for SOC 2, it is part of the startup budget: most early-stage startups get SOC 2 readiness, the CPA audit, a penetration test and a cloud security assessment for around $5,000 all-in. See <a href="/soc-2-compliance/">SOC 2 compliance</a>.</p>
 <h2>Cloud security guides</h2>
 <ul><li><a href="/blog/cloud-security-assessment-checklist/">Cloud security assessment checklist (AWS, Azure, Google Cloud)</a></li>
+<li><a href="/blog/cloud-security-assessment-tools/">Cloud security assessment tools: free and paid options</a></li>
 <li><a href="/blog/aws-security-assessment/">AWS security assessment: checklist and process</a></li>
 <li><a href="/blog/cloud-security-posture-management/">Cloud security posture management (CSPM) for startups</a></li>
 <li><a href="/blog/cloud-security-compliance/">Cloud security compliance for SaaS companies</a></li>
