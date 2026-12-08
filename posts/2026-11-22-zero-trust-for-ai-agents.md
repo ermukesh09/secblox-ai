@@ -2,7 +2,7 @@
 title: Zero Trust for AI Agents: 6 Controls That Matter
 description: Zero trust for AI agents: how to apply identity, least privilege, tool security, isolation, memory security and monitoring to agentic AI, mapped to SOC 2.
 date: 2026-11-22
-updated: 2026-11-26
+updated: 2026-12-09
 tags: AI security, agentic AI, zero trust, AI governance
 keyword: zero trust for ai agents
 takeaways: Zero trust for AI agents means no agent is trusted by default: every action is tied to a known agent identity, scoped to the task, checked and logged.|AI agents interpret instructions, call tools, keep context and act with little human input, so they need controls designed for autonomy rather than for ordinary applications or users.|Six controls cover most of the risk: agent identity, least privilege, tool security, isolation, memory security and continuous monitoring, plus a tested way to stop an agent.|These principles apply to any agent stack — Claude, GPT, Gemini, open-source models or custom frameworks — and map directly to SOC 2, ISO 42001 and the NIST AI RMF.
@@ -13,15 +13,15 @@ draft: false
 
 ## Why do AI agents need a zero trust approach?
 
-Zero trust started as a network idea: stop trusting anything because of where it sits, and verify every request instead. NIST SP 800-207 describes it as an architecture built around identity, least privilege and continuous verification rather than a trusted internal network.
+Zero trust started as a network idea: stop trusting anything because of where it sits, and verify every request instead. [NIST SP 800-207](https://csrc.nist.gov/pubs/sp/800/207/final) puts it plainly: no implicit trust is granted to an asset or account based only on its physical or network location, and protection focuses on users, assets and resources rather than network segments.
 
 AI agents stretch that model in three ways:
 
 - **They decide what to do next.** An ordinary application follows code paths you wrote. An agent chooses which tool to call and with what inputs, based on instructions and content it reads at run time.
 - **They act on someone's behalf.** An agent might draft an email, change a ticket, query a database or run code, using credentials that belong to a person or a service.
-- **They read untrusted content.** Web pages, documents, emails and tool outputs can all carry instructions. Prompt injection means a single poisoned input can redirect an agent that has real permissions.
+- **They read untrusted content.** Web pages, documents, emails and tool outputs can all carry instructions. Prompt injection (LLM01 in the OWASP list) means a single poisoned input can redirect an agent that has real permissions.
 
-Anthropic has published a guide, [Zero Trust for AI Agents](https://claude.com/resources/guides/zero-trust-for-ai-agents), that frames this as a security framework for deploying autonomous agents in the enterprise, covering identity, access control and monitoring, with a phased implementation workflow. The principles below are our practical reading of what matters most for SaaS and AI companies, whichever model or framework they build on.
+Applied to agents, zero trust means no agent is trusted because it runs inside your network or because a trusted person started it. Every request it makes is checked against who the agent is, which task it is serving and what that task allows. The six controls below are our practical reading of what matters most for SaaS and AI companies, whichever model or framework they build on.
 
 ## What are the six zero trust controls for AI agents?
 
@@ -34,28 +34,32 @@ Anthropic has published a guide, [Zero Trust for AI Agents](https://claude.com/r
 | 5. Memory security | What does the agent remember, and can that be poisoned? | Scoped, reviewable memory with retention limits and no secrets stored in context |
 | 6. Continuous monitoring | Can we see what it did, and stop it quickly? | Logs of prompts, decisions, tool calls and data access, alerts, and a tested kill switch |
 
+![Zero trust controls around an AI agent: a unique identity per agent, least-privilege tool scopes, short-lived credentials, human approval for risky actions, and logging that can trigger revocation](/assets/blog/zero-trust-for-ai-agents-controls.webp){width=1200 height=900}
+
 ## 1. How do you give an AI agent an identity?
 
 An agent should never act under a shared service account or a borrowed human session with full rights. Give each agent its own identity — a workload identity, service principal or IAM role — and record whose request it's serving.
 
-That gives you three things you can't get otherwise: accountability (which agent did this?), delegation limits (it can only do what the requesting user could do, and often less) and revocation (you can disable one agent without touching anything else). Where agents call other agents, pass the original requester's identity along the chain rather than letting each hop escalate.
+Keep an inventory of every agent, its owner and what it can reach; you can't apply zero trust to agents nobody knows exist. A per-agent identity then gives you three things you can't get otherwise: accountability (which agent did this?), delegation limits (it can only do what the requesting user could do, and often less) and revocation (you can disable one agent without touching anything else). Where agents call other agents, pass the original requester's identity along the chain rather than letting each hop escalate.
 
 ## 2. How do you apply least privilege to agents?
 
 Scope permissions to the task, not to everything the agent might ever need. In practice:
 
 - **Separate read from write.** Most agents need to read far more than they need to change.
-- **Use short-lived credentials** issued for a session or task, not long-lived API keys in configuration.
+- **Use short-lived credentials** issued for a session or task, not long-lived API keys in configuration. This is what "zero standing privileges" means for agents: the agent holds no access between tasks, and gets only what the current task needs, for as long as it needs it.
 - **Gate high-impact actions** — payments, deletions, sending external messages, production changes — behind human approval.
 - **Set limits** on volume, cost and rate, so a looping or hijacked agent can't do unlimited damage.
 
-The OWASP Top 10 for LLM Applications calls the failure mode here excessive agency: giving a model more functionality, permissions or autonomy than its job requires. Least privilege is the direct fix.
+The [OWASP Top 10 for LLM Applications (2026 edition)](https://genai.owasp.org/top-10-for-llm-applications-2026/) lists the failure mode here as LLM03 Excessive Agency: giving a model more functionality, permissions or autonomy than its job requires. Least privilege is the direct fix.
 
 ## 3. How do you secure the tools an agent uses?
 
 Every tool, API, plugin and connected system an agent can call is part of its trust boundary. If the agent can reach it, an attacker who controls the agent's input may be able to reach it too.
 
-Keep an approved list of tools for each agent and review new ones like any other third-party integration. Validate what goes into a tool and what comes back, because tool output is untrusted content that may contain instructions. Prefer narrow tools ("look up this customer's plan") over general ones ("run any SQL"). And give each tool its own credentials, so one compromised integration doesn't expose the rest. Our guide to [prompt injection controls for SOC 2](/blog/prompt-injection-controls-soc-2/) covers the input side in more detail.
+Keep an approved list of tools for each agent and review new ones like any other third-party integration. Validate what goes into a tool and what comes back, because tool output is untrusted content that may contain instructions. Prefer narrow tools ("look up this customer's plan") over general ones ("run any SQL"). And give each tool its own credentials, so one compromised integration doesn't expose the rest.
+
+The most reliable way to enforce agent policies in real time is a policy enforcement point between the agent and its tools: a gateway or proxy that checks every tool call against the agent's identity and allowed scope, blocks what falls outside it, and logs the decision. Policy written in a prompt is a suggestion; policy enforced at the tool boundary is a control. Our guide to [prompt injection controls for SOC 2](/blog/prompt-injection-controls-soc-2/) covers the input side in more detail.
 
 ## 4. How do you isolate AI agents?
 
@@ -75,7 +79,7 @@ You can't trust what you can't see. Log the prompt or task, the agent's decision
 
 Then make sure you can act fast. Every agent deployment needs a tested way to revoke its credentials, pause its execution and roll back what it changed. The real question for most organisations isn't whether they can deploy agents, but how quickly they can cut an agent's privileges when something goes wrong.
 
-## How does zero trust for AI agents map to SOC 2 and ISO 42001?
+## How does zero-trust AI governance map to SOC 2 and ISO 42001?
 
 These controls aren't extra work on top of compliance — they're how compliance applies to agents:
 
@@ -85,11 +89,15 @@ These controls aren't extra work on top of compliance — they're how compliance
 - **ISO/IEC 42001** — AI risk assessment, defined responsibilities and operational controls for AI systems.
 - **NIST AI RMF** — the Govern, Map, Measure and Manage functions give a structure for agent risk decisions.
 
+SOC 2 has no AI-specific criteria, so agent controls are tested through these existing ones; our guide to the [SOC 2 Trust Services Criteria](/blog/soc-2-trust-services-criteria/) explains each area.
+
 For the governance side, see [AI governance for SaaS startups](/blog/ai-governance-for-saas-startups/) and how to handle unapproved agent use in [shadow AI governance](/blog/shadow-ai-governance/).
 
 ## In practice
 
-When we review agent deployments, the most common gap is identity: agents running under one broad service account or an engineer's own credentials, which makes least privilege and an audit trail almost impossible. The second is tool sprawl — integrations added during a proof of concept and never reviewed. Fixing those two usually means giving each agent its own scoped identity, cutting its tool list down to what the task needs, and logging every tool call. It's a design decision best made before agents reach production, not after the first incident.
+I've worked in security for more than 15 years, hands-on rather than only advisory, mostly taking SaaS companies on AWS through SOC 2 from readiness to report. We run penetration testing in-house, including web apps, APIs, cloud environments and LLM features, map every finding to the SOC 2 evidence it affects, and include the retest. In an agent engagement that means trying prompt injection through each input the agent reads, attempting privilege escalation through its tools, and checking that revoking its credentials actually stops it.
+
+Access control around AI starts before any agent is built. In one environment, CASB discovery showed staff putting company data into personal AI accounts; we fixed it with a company-accounts-only rule enforced in the CASB, while the approved AI tools stayed available. I'm also studying AI security strategy, risk and governance in depth, including the NIST AI RMF, MITRE ATLAS and the EU AI Act, and that shapes how we scope agent reviews.
 
 ## FAQ
 
@@ -97,9 +105,17 @@ When we review agent deployments, the most common gap is identity: agents runnin
 
 It's applying zero trust principles — verify explicitly, use least privilege and assume breach — to autonomous AI agents. Every agent has its own identity, gets only the permissions its task needs, is checked at each tool and data boundary, and is monitored so its actions can be reviewed or stopped.
 
-### Does this only apply to Claude-based agents?
+### Does zero trust for AI agents depend on which model we use?
 
 No. The principles apply to agents built on any model or framework, including Claude, GPT, Gemini, open-source models and custom agent frameworks. The controls sit around the agent — identity, permissions, tools, isolation, memory and monitoring — not inside the model.
+
+### What are zero standing privileges for AI agents?
+
+An agent with zero standing privileges holds no access while it's idle. It receives short-lived, task-scoped credentials when a task starts, and they expire when the task ends, so a hijacked or forgotten agent has nothing permanent to misuse.
+
+### What's the best way to enforce AI agent policies in real time?
+
+Put a policy enforcement point, such as a gateway or proxy, between the agent and its tools. It checks every call against the agent's identity and allowed scope, blocks anything outside it, asks a person to approve high-impact actions, and logs the decision.
 
 ### Should AI agents need human approval for actions?
 

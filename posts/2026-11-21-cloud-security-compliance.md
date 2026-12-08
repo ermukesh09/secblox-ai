@@ -2,7 +2,7 @@
 title: Cloud Security Compliance for SaaS Companies
 description: Cloud security compliance for SaaS companies: how AWS, Azure and GCP controls map to SOC 2, ISO 27001 and GDPR, what you own, and how to keep evidence current.
 date: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-09
 tags: cloud security, compliance, SOC 2, GDPR
 keyword: cloud security compliance
 takeaways: Cloud security compliance means proving that your cloud environment meets the security requirements of frameworks such as SOC 2, ISO 27001 and GDPR, not just configuring it well.|Under the shared responsibility model, your cloud provider's certifications cover their infrastructure, but not how you configure accounts, identities and data.|Most SOC 2 security controls for a cloud-native SaaS company are implemented in the cloud console: access, logging, encryption, change management and backups.|One well-designed set of cloud controls can satisfy SOC 2, ISO 27001 and GDPR security requirements at the same time if you map them once.
@@ -19,18 +19,20 @@ Good cloud security compliance joins the two: controls that genuinely work, plus
 
 ## Who is responsible for what in the cloud?
 
-The shared responsibility model is the starting point for every cloud compliance conversation. Your provider is responsible for security *of* the cloud — data centres, hardware, the hypervisor and the core network. You're responsible for security *in* the cloud — identities, configurations, network rules, encryption choices, your applications and your data.
+The [shared responsibility model](https://aws.amazon.com/compliance/shared-responsibility-model/) is the starting point for every cloud compliance conversation. Your provider is responsible for security *of* the cloud — data centres, hardware, the hypervisor and the core network. You're responsible for security *in* the cloud — identities, configurations, network rules, encryption choices, your applications and your data.
 
 This matters for compliance because of a common misunderstanding: "AWS is SOC 2 compliant, so we are too." Your provider's SOC 2 report and ISO certificates cover only their side. Your auditor will treat the provider as a subservice organisation, review its report, and then test your controls for everything you're responsible for. How much falls on you depends on the services you use: with virtual machines you own the operating system and patching; with managed databases and serverless functions, more shifts to the provider.
 
-## Which frameworks apply to SaaS cloud environments?
+![Cloud security compliance: the provider secures the cloud, you secure what is in it, and each of your cloud controls maps to SOC 2 criteria, ISO 27001 Annex A and GDPR Article 32](/assets/blog/cloud-security-compliance-mapping.webp){width=1200 height=900}
+
+## Which cloud compliance frameworks and standards apply to SaaS?
 
 | Framework | Who asks for it | What it expects in the cloud |
 |---|---|---|
 | SOC 2 | US enterprise customers | Access control, monitoring, change management, encryption, backups and incident response, tested over a period |
 | ISO 27001 | UK, EU and global customers | An information security management system, with Annex A controls including information security for the use of cloud services |
 | GDPR | Anyone processing EU personal data | Appropriate technical and organisational security measures (Article 32), processor agreements and controls on international transfers |
-| CSA Cloud Controls Matrix | Cloud-focused security reviews | A cloud-specific control framework with mappings to ISO 27001, SOC 2 criteria and other standards |
+| [CSA Cloud Controls Matrix](https://cloudsecurityalliance.org/articles/what-is-the-cloud-controls-matrix-ccm) | Cloud-focused security reviews | A cloud-specific control framework that marks provider vs customer responsibility, with mappings to ISO/IEC 27001 and other standards |
 | HIPAA, PCI DSS | Health data, card data | Sector-specific safeguards that build on the same cloud foundations |
 
 Most early-stage SaaS companies start with SOC 2 for US customers, add ISO 27001 as they sell internationally, and handle GDPR alongside both. Our comparison of [SOC 2 vs ISO 27001](/blog/soc-2-vs-iso-27001/) explains how to sequence the first two.
@@ -75,7 +77,9 @@ Our guide to [continuous SOC 2 compliance](/blog/continuous-soc-2-compliance/) c
 
 ## In practice
 
-The pattern we see most often in SaaS companies on AWS is that the cloud is better secured than the evidence suggests. Engineers have done sensible things — SSO, encrypted databases, nightly backups — but nobody has recorded access reviews, the backups have never been restored to another region, and logging is on in some accounts but not all. Closing those gaps is usually a few weeks of focused work, not a rebuild. Mapping each cloud control to SOC 2 first, then checking which [ISO 27001](/blog/soc-2-vs-iso-27001/) and GDPR requirements it already covers, avoids doing the same work three times.
+Most of the SOC 2 work I've done in more than 15 years of hands-on security has been for SaaS companies on AWS, from readiness to report and through yearly renewals, and we also work across Azure and Google Cloud. The availability row in the table above is one we run for real: for SOC 2 clients we carry out an annual BCP/DR test with cross-region recovery on AWS, copying backups to another region and restoring them there, measured against the agreed RTO and RPO, with evidence appendices for the auditor.
+
+Two lessons carry across every framework. Teams underestimate the system description and the evidence gaps that open up across the observation window, so collect evidence as you go. And the cheapest audit quote isn't the cheapest audit. Mapping each cloud control to SOC 2 first, then checking which [ISO 27001](/blog/soc-2-vs-iso-27001/) and GDPR requirements it already covers, avoids doing the same work three times.
 
 ## FAQ
 
@@ -93,6 +97,14 @@ Largely, yes. Access control, logging, encryption, change management and backups
 
 ### How long does it take to make a cloud environment audit-ready?
 
-For a typical SaaS startup with a few accounts, closing the technical gaps takes a few weeks; building enough evidence history for a SOC 2 Type 2 audit takes longer, because the observation period usually runs three to twelve months. See [how long SOC 2 takes](/blog/how-long-does-soc-2-take/).
+A readiness assessment usually takes one to two months and remediation one to six months, depending on the gaps. Kickoff to a SOC 2 Type 1 report is about three to six months. A Type 2 also needs an observation window, commonly three, six or twelve months (the AICPA sets no minimum), so a first Type 2 report typically lands six to twelve months or more after kickoff. See [how long SOC 2 takes](/blog/how-long-does-soc-2-take/).
+
+### What do cloud security compliance services include?
+
+Typically a review of your cloud accounts against the framework you need, a prioritised remediation plan, hands-on fixes to identity, logging, encryption and backups, and a mapping of each control to its evidence. Secblox's [cloud security assessment](/services/cloud-security-assessment/) covers the cloud side; the SOC 2 audit itself is performed by an independent CPA firm.
+
+### Do we need a cloud-based compliance platform?
+
+Not necessarily. Compliance automation platforms can collect evidence and track controls, but the controls themselves still live in your cloud accounts, and the native posture tools from AWS, Azure and Google Cloud already cover much of the continuous checking.
 
 Related: [AWS security assessment checklist](/blog/aws-security-assessment/) and [cloud security architecture for SaaS startups](/blog/cloud-security-architecture/). See our [cloud security assessment and consulting service](/services/cloud-security-assessment/), our [SOC 2 compliance service](/soc-2-compliance/) or [book a free scoping call](/contact/).

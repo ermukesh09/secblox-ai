@@ -1,96 +1,126 @@
 ---
 title: AI Governance for SaaS Startups: Where to Start
-description: A practical AI governance starter plan for SaaS startups: inventory, policy, risk assessment, vendor review and controls — built on your existing SOC 2.
+description: AI governance for startups, made practical: inventory, acceptable use, vendor reviews, risk assessment, roles and monitoring, plus a 90-day starter plan.
 date: 2026-11-17
+updated: 2026-12-09
 tags: AI governance, NIST AI RMF, SaaS
-updated: 2026-11-19
 keyword: ai governance for startups
-takeaways: AI governance for a startup means knowing what AI you use, who owns it, what could go wrong and how you control it — and proving it to customers.|The minimum program is five things: an AI inventory, a policy, a risk assessment, vendor review and a few technical controls.|An existing SOC 2 program already covers much of the groundwork.|Consider ISO 42001 when customers start asking for certified AI governance.
+takeaways: AI governance for a startup means knowing what AI you build and use, who owns it, what could go wrong and how you control it, and being able to show that to customers.|The minimum program is six building blocks: an AI inventory, an acceptable use policy, AI vendor reviews, a risk assessment, named roles and monitoring.|Each block maps to a NIST AI RMF function (Govern, Map, Measure, Manage) and an ISO/IEC 42001 clause, so the work carries over if you certify later.|An existing SOC 2 program already covers much of the groundwork: risk assessment, vendor management, change management and incident response.|A 90-day plan is enough to get from nothing to questionnaire-ready answers with evidence.
+draft: false
 ---
 
-**AI governance for a startup means knowing what AI you use, who owns it, what could go wrong and how you control it — and being able to show that to a customer.** You don't need a committee or a 60-page framework to start. You need five things: an inventory, a policy, a risk assessment, vendor review and a handful of technical controls. If you already have SOC 2, you have more of this in place than you think.
+**AI governance for a startup means knowing which AI you build and use, who owns each system, what could go wrong and how you control it, and being able to prove that to a customer.** You don't need a committee or a 60-page framework. You need six building blocks: an AI inventory, an acceptable use policy, AI vendor reviews, a risk assessment, named roles and monitoring. Map them to the NIST AI RMF and ISO/IEC 42001 from day one, build them on your SOC 2 controls, and the work counts several times over.
 
-## Why startups are being asked about AI governance
+## What is AI governance for startups?
 
-Enterprise security questionnaires now include AI sections: Do you train on customer data? Which model providers do you use? How do you prevent prompt injection? Who approves changes to prompts and models? Can a human override the AI? Startups that answer clearly — with evidence — close deals faster. Startups that answer "we're working on it" stall in procurement.
+AI governance is the set of decisions, owners and controls that keep your use of AI safe, legal and explainable. For a large enterprise that can mean an ethics board and a dedicated team. For a 20-person SaaS company it means a short list of documents and habits that answer the questions customers, auditors and regulators actually ask:
 
-Regulation is moving too. The EU AI Act's transparency rules already apply, and its high-risk obligations follow in December 2027. See [EU AI Act for US SaaS companies](/blog/eu-ai-act-for-us-saas-companies/).
+- What AI do you use, and where does customer data go?
+- Who approves a new AI feature or tool?
+- How do you test AI features, and what happens when they fail?
+- Do your AI vendors train on our data?
 
-## The minimum viable AI governance program
+The useful reference point is the NIST AI Risk Management Framework, released on 26 January 2023 and intended for voluntary use ([NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework)). Its four functions, Govern, Map, Measure and Manage, give a small team a structure without a certification overhead. See [NIST AI RMF explained](/blog/nist-ai-rmf-explained/) for the full framework.
+
+## Why do startups need AI governance now?
+
+Three pressures arrive at once.
+
+**Buyers.** Enterprise security questionnaires now include AI sections: training on customer data, model providers, prompt injection, human oversight. Startups that answer with evidence move through procurement; startups that answer "we're working on it" stall.
+
+**Regulation.** The EU AI Act already applies to many US companies whose AI output is used in the EU. Its Article 50 transparency rules have applied since 2 August 2026, and AI literacy has been an obligation for providers and deployers since 2 February 2025. See [EU AI Act for US SaaS companies](/blog/eu-ai-act-for-us-saas-companies/).
+
+**Your own staff.** People already use AI tools, approved or not. Without rules, company data ends up in personal accounts and unreviewed output reaches customers.
+
+## What does a minimum AI governance program include?
+
+Six building blocks cover most of what a startup needs. The table shows how each maps to the NIST AI RMF and to ISO/IEC 42001 clauses (clause titles from [NIST's AI RMF to ISO/IEC 42001 crosswalk](https://airc.nist.gov/docs/NIST_AI_RMF_to_ISO_IEC_42001_Crosswalk.pdf)), and where it lives in SOC 2.
+
+| Building block | What it is | NIST AI RMF | ISO/IEC 42001 | SOC 2 home |
+|---|---|---|---|---|
+| **AI inventory** | Every AI feature you build and AI tool you use, with owner, data, provider and whether output reaches customers | Map | 4.3 Scope; 6.1.4 AI system impact assessment | Asset inventory, system description |
+| **Acceptable use policy** | Approved tools, data rules, prohibited uses, human review | Govern | 5.2 AI policy; 7.3 Awareness | Policies, security awareness training |
+| **AI vendor reviews** | Data retention, training on your data, sub-processors, SOC 2 scope of each provider | Govern, Manage | B.10.3 Suppliers (Annex B guidance) | Vendor management |
+| **Risk assessment** | Each system scored for security, privacy, accuracy, fairness and legal risk, with treatment | Map, Measure, Manage | 6.1.2 AI risk assessment; 6.1.3 AI risk treatment | Risk assessment |
+| **Roles** | One owner for AI risk, an owner per system, a sign-off path for new AI use | Govern | 5.3 Roles, responsibilities and authorities | Control environment |
+| **Monitoring** | Logs, error and complaint rates, abuse signals, provider changes, AI incidents | Measure, Manage | 9.1 Monitoring, measurement, analysis and evaluation; 9.3 Management review | Monitoring, incident response |
 
 ### 1. AI inventory
 
-A single list of every AI system you **build** and every AI tool you **use**. For each: owner, purpose, users, data it touches (especially customer data), model provider, where it runs, and whether its output reaches customers. This list is the foundation for everything else — and the first thing a buyer or auditor will ask for.
+One list of every AI system you build and every AI tool you use: owner, purpose, users, the data it touches (especially customer data), model provider, where it runs and whether its output reaches customers. Include AI features inside SaaS tools you already pay for, and look for shadow AI. Everything else depends on this list.
 
-### 2. AI policy
+### 2. Acceptable use policy
 
-One short policy covering:
+Usually the first AI policy a startup needs: which tools staff may use, with which accounts, what data may go in, and what must be reviewed by a human. Our [AI acceptable use policy guide](/blog/ai-acceptable-use-policy/) has a section-by-section template.
 
-- **Acceptable use** — which AI tools staff may use, with what data. See our [AI acceptable use policy guide](/blog/ai-acceptable-use-policy/).
-- **AI development** — how AI features are designed, tested, approved and monitored.
-- **Roles** — who owns AI risk and who signs off on new AI use cases.
+### 3. AI vendor reviews
 
-### 3. AI risk assessment
+Your model providers are critical vendors. Check their security reports and what those reports cover, data use and retention terms, whether they train on your data, sub-processors, data residency and incident notification. Record the review in your existing vendor process.
 
-For each system in the inventory, assess the main risk areas: **security** (prompt injection, data leakage, over-privileged agents), **privacy** (customer data in prompts, training and logs), **reliability** (hallucinations, drift), **fairness** (bias in decisions about people) and **legal** (EU AI Act classification, contract terms). Score them, decide treatment and record owners.
+### 4. Risk assessment
 
-The [NIST AI RMF](/blog/nist-ai-rmf-explained/) gives you a ready-made structure — Govern, Map, Measure, Manage — without the overhead of certification.
+For each inventoried system, score likelihood and impact across security (prompt injection, data leakage, over-privileged agents), privacy, reliability, fairness and legal exposure, then decide treatment and record an owner. Our [AI risk assessment template](/blog/ai-risk-assessment-template/) gives you the columns and a worked example.
 
-### 4. AI vendor review
+### 5. Roles
 
-Your model providers are critical vendors. Check their security reports, data-use and retention terms (especially whether your data is used for training), sub-processors, data residency and incident notification. Record the review in your existing vendor risk process.
+Name one person accountable for AI risk, usually the CTO or head of security, plus an owner per AI system. Agree a simple sign-off for new AI tools and features, so approvals don't depend on who shouts loudest.
 
-### 5. Technical controls
+### 6. Monitoring
 
-- Least-privilege access to model consoles, API keys and prompt configuration
-- Prompts, system instructions and model versions in version control with peer review
-- Evaluation tests before prompt or model changes ship
-- Input and output filtering for sensitive data and unsafe content
-- Tenant isolation in retrieval (RAG) so one customer's data can't surface for another
-- Human approval for high-impact agent actions
-- Logging and monitoring of AI usage, errors and abuse
+Treat prompts, system instructions and model versions like code: version control, peer review and tests before release. Log AI usage where privacy allows, watch error and complaint rates, and add AI failures (harmful output, data leakage, model outage) to your incident response plan.
 
-## Reuse your SOC 2 program
+## What does a 90-day AI governance plan look like?
 
-Most of the operational backbone already exists if you have SOC 2:
+![A suggested 90-day AI governance starter plan in four phases mapped to NIST AI RMF: Map in weeks 1-3, Govern in weeks 4-6, Measure in weeks 7-9 and Manage in weeks 10-13](/assets/blog/ai-governance-for-saas-startups-90-day-plan.webp){width=1200 height=900}
 
-| SOC 2 control area | AI governance extension |
-|---|---|
-| Risk assessment | Add AI systems and AI-specific risks |
-| Vendor management | Add model providers with AI-specific due diligence |
-| Change management | Treat prompts and model versions like code |
-| Access control | Include model consoles, keys and prompt stores |
-| Logging & monitoring | Log AI inputs/outputs where appropriate, watch for abuse |
-| Incident response | Add AI incidents (harmful output, data leakage, model failure) |
-| Policies & training | Add AI policy and AI awareness for staff |
-
-This is why we build AI governance on top of SOC 2 rather than as a separate program — one control set, one evidence trail. See [SOC 2 for AI companies](/soc-2-for-ai-companies/).
-
-## A 90-day starter plan
+This is a suggested plan for a small team, not a fixed sequence. NIST is clear that the AI RMF is not a checklist, and Govern runs across everything.
 
 | Weeks | Focus | Output |
 |---|---|---|
-| 1–3 | Inventory and ownership | AI inventory, named owners |
-| 4–6 | Policy and risk | AI policy approved, risk assessment for each system |
-| 7–9 | Vendors and controls | Model provider reviews, priority technical controls in place |
-| 10–13 | Evidence and communication | Questionnaire-ready answers, trust-center content, management review |
+| 1–3 | Map: inventory and owners | AI inventory, named owners, shadow AI check |
+| 4–6 | Govern: policy and roles | AI acceptable use policy approved, sign-off path, staff AI awareness |
+| 7–9 | Measure: risk and vendors | Risk assessment per system, model provider reviews, testing of AI features |
+| 10–13 | Manage: controls and evidence | Priority controls in place, monitoring, AI incident playbook, leadership review |
 
-## When to consider ISO 42001
+By day 90 you should be able to answer an AI security questionnaire with documents rather than promises.
 
-If customers start asking for a **certificate** rather than answers, or you sell into regulated industries, [ISO/IEC 42001](/iso-42001/) turns this program into a certifiable AI management system. The 90-day plan above is a strong first step towards it.
+## How do you build AI governance on your SOC 2 program?
+
+If you already have SOC 2, most of the operating backbone exists. Extend it instead of starting a parallel program:
+
+- [ ] Add AI systems and AI-specific risks to the SOC 2 risk assessment
+- [ ] Add model providers to vendor management with AI-specific questions
+- [ ] Put prompts, system instructions and model versions under change management
+- [ ] Include model consoles, API keys and prompt stores in access reviews
+- [ ] Add AI incidents to the incident response plan
+- [ ] Add the AI acceptable use policy and AI awareness to policies and training
+
+SOC 2 has no AI-specific criteria, but these extensions are where auditors and buyers look. One control set, one evidence trail. See [SOC 2 for AI companies](/soc-2-for-ai-companies/).
+
+## When should a startup consider ISO 42001?
+
+When customers ask for a **certificate** rather than answers, or you sell into regulated industries. [ISO/IEC 42001](/iso-42001/) is the certifiable AI management system standard; certificates are issued by accredited certification bodies. Because the six building blocks above already map to its clauses, the 90-day plan is a strong first step towards it.
+
+## In practice
+
+I've spent more than 15 years in security, mostly hands-on, and I'm studying AI security strategy, risk, governance and compliance, including the NIST AI RMF, MITRE ATLAS and the EU AI Act. Two of the six building blocks are shaped by specific findings from our work. On one engagement, CASB discovery showed staff putting company data into personal AI accounts. We fixed it with a company-accounts-only rule enforced in the CASB, while approved AI tools stayed available, which is why the inventory and the acceptable use policy go first. And when we review AI vendors for clients, the most common gap is data retention: companies rarely check whether the provider trains on their data, who its sub-processors are, or what the provider's SOC 2 report actually covers. Those four questions are the core of the vendor review block.
 
 ## FAQ
 
 ### Do we need AI governance if we only use AI internally?
 
-Yes, but lighter. Internal use still creates data-leakage and accuracy risks. An inventory, an acceptable use policy and approved tools cover most of it.
+Yes, but lighter. Internal use still creates data-leakage and accuracy risks, and the EU AI Act's AI literacy duty covers deployers too. An inventory, an acceptable use policy, approved tools and short training cover most of it.
 
 ### Who should own AI governance in a startup?
 
 Usually the CTO or head of security, with product and legal input. What matters is one named owner and a clear sign-off for new AI use cases.
 
+### Which framework should a startup use for AI governance?
+
+Start with the NIST AI RMF for structure because it is free and voluntary, add the Generative AI Profile (NIST AI 600-1) if you build on LLMs, and map to ISO/IEC 42001 if certification is on your roadmap.
+
 ### How much documentation is enough?
 
 Enough for a customer or auditor to follow how you decide, control and monitor AI. Short and maintained beats long and stale.
 
-Need help standing this up? [Book a free scoping call](/contact/) or see our [AI governance service](/ai-governance/).
+Related: [AI acceptable use policy](/blog/ai-acceptable-use-policy/), [AI risk assessment template](/blog/ai-risk-assessment-template/) and [shadow AI governance](/blog/shadow-ai-governance/). See our [AI governance service](/ai-governance/), or [book a free scoping call](/contact/).
