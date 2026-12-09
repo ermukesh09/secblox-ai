@@ -686,6 +686,7 @@ f'''<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}<span class="eyebrow"
 <h2>Cloud security guides</h2>
 <ul><li><a href="/blog/cloud-security-assessment-checklist/">Cloud security assessment checklist (AWS, Azure, Google Cloud)</a></li>
 <li><a href="/blog/cloud-security-assessment-tools/">Cloud security assessment tools: free and paid options</a></li>
+<li><a href="/blog/cloud-security-assessment-cost/">Cloud security assessment cost (2026): price guide</a></li>
 <li><a href="/blog/aws-security-assessment/">AWS security assessment: checklist and process</a></li>
 <li><a href="/blog/cloud-security-posture-management/">Cloud security posture management (CSPM) for startups</a></li>
 <li><a href="/blog/cloud-security-compliance/">Cloud security compliance for SaaS companies</a></li>

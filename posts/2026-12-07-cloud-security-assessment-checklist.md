@@ -76,7 +76,7 @@ Most of the checklist lines up with the SOC 2 Security criteria. Identity checks
 
 ## What does a cloud security assessment cost?
 
-A Secblox cloud security assessment starts **from $1,500**, depending on scope: the number of accounts or subscriptions, which providers you use and whether you want hands-on remediation help. It covers AWS, Azure or Google Cloud and produces a ranked findings list mapped to SOC 2. If you also need a penetration test, it is included when you work with Secblox; standalone tests start from $1,000 depending on scope. See our [cloud security assessment service](/services/cloud-security-assessment/) for what's in it.
+A Secblox cloud security assessment starts **from $1,500**, depending on scope: the number of accounts or subscriptions, which providers you use and whether you want hands-on remediation help. It covers AWS, Azure or Google Cloud and produces a ranked findings list mapped to SOC 2. If you also need a penetration test, it is included when you work with Secblox; standalone tests start from $1,000 depending on scope. See our [cloud security assessment service](/services/cloud-security-assessment/) for what's in it, and our [cloud security assessment cost guide](/blog/cloud-security-assessment-cost/) for published market ranges and what drives a quote.
 
 ## In practice
 

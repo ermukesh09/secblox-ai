@@ -101,7 +101,7 @@ I've spent more than 15 years in security, and most of our SOC 2 work is for Saa
 
 ### How much does an AWS security assessment cost?
 
-It depends on the number of accounts, regions and workloads, and whether a penetration test is included. A Secblox cloud security assessment starts from $1,500, and pen testing is included when you work with us on SOC 2.
+It depends on the number of accounts, regions and workloads, and whether a penetration test is included. A Secblox cloud security assessment starts from $1,500, and pen testing is included when you work with us on SOC 2. Our [cloud security assessment cost guide](/blog/cloud-security-assessment-cost/) shows published market ranges and what drives a quote.
 
 ### How long does an AWS security assessment take?
 

@@ -93,7 +93,7 @@ Remember that Secblox prepares companies for SOC 2 audits; the audit and the rep
 
 Use the tools continuously; bring in people periodically. A tool runs every day and catches drift. An assessment, done at least yearly and after major changes, decides what the findings mean, finds what scanners miss, and leaves you with a ranked plan.
 
-A Secblox [cloud security assessment](/services/cloud-security-assessment/) starts **from $1,500**, depending on scope: the number of accounts, subscriptions or projects and which providers you use. We work on AWS, Azure and Google Cloud, configure the native tools as part of the work, and map every finding to SOC 2. If we are preparing you for SOC 2, a penetration test is included; standalone tests start from $1,000 depending on scope.
+A Secblox [cloud security assessment](/services/cloud-security-assessment/) starts **from $1,500**, depending on scope: the number of accounts, subscriptions or projects and which providers you use. We work on AWS, Azure and Google Cloud, configure the native tools as part of the work, and map every finding to SOC 2. If we are preparing you for SOC 2, a penetration test is included; standalone tests start from $1,000 depending on scope. For published market ranges and what moves a quote, see our [cloud security assessment cost guide](/blog/cloud-security-assessment-cost/).
 
 ## In practice
 
