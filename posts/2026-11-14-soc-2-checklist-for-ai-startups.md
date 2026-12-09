@@ -118,6 +118,10 @@ We run the pen tests ourselves, LLM features included, map findings to SOC 2 evi
 
 ## FAQ
 
+### What is the best SOC report for AI projects?
+
+For an AI product sold to businesses, the usual answer is SOC 2, which covers security and, if you choose, availability, confidentiality, processing integrity and privacy; SOC 1 is for controls that affect customers' financial reporting. Many enterprise buyers ultimately expect a SOC 2 Type 2 report, and some AI companies add ISO 42001 later for AI-specific governance (see [SOC 2 Type 1 vs Type 2](/blog/soc-2-type-1-vs-type-2/)).
+
 ### Does SOC 2 have AI-specific requirements?
 
 No. The Trust Services Criteria are technology-neutral, but they apply to every component that handles customer data, including LLM providers, vector stores and AI features.

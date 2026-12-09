@@ -3,7 +3,7 @@ title: AI Vendor Risk Assessment: 25 Questions to Ask
 description: 25 AI vendor risk assessment questions on data retention, training, sub-processors, SOC 2 scope, model changes and exit, plus how to tier vendors.
 date: 2026-11-17
 tags: AI governance, vendor risk, SOC 2
-updated: 2026-12-07
+updated: 2026-12-09
 keyword: ai vendor risk assessment questions
 takeaways: Standard security questionnaires miss most AI-specific risks, such as training on your data, prompt retention and hidden model sub-processors.|The most common gap is data retention: companies rarely confirm how long the provider keeps prompts and outputs, or whether it trains on them.|Ask who the sub-processors and underlying model providers are, and whether the vendor's SOC 2 report actually covers the AI feature.|Tier vendors by data sensitivity and criticality so high-risk AI vendors get the full 25 questions and low-risk tools get a short subset.|Red flags include training on customer data by default, vague retention answers and an AI feature carved out of the vendor's SOC 2 report.
 ---
@@ -91,6 +91,14 @@ Record results in the same vendor risk register you use for SOC 2, so auditors s
 The gap I see most often in client vendor reviews is **data retention**. Most companies never check it with the provider. They don't realise the provider may be training on company data, they don't know who the sub-processors are, and they don't know what the vendor's SOC 2 report actually has in scope. Those four answers (retention, training, sub-processors, SOC 2 scope) are where I start every AI vendor review, before any of the longer questionnaire.
 
 ## FAQ
+
+### How do I assess if a vendor's AI decisioning systems have adequate security controls in production?
+
+Ask for evidence rather than promises: the vendor's current SOC 2 or ISO 42001 report and its scope, how automated decisions are logged and monitored, who can review or override them, how model and prompt changes are tested before release, and how the system is protected against prompt injection and data leakage. Then score the answers against the 25 questions above and tier the vendor by the impact of a wrong decision, reassessing at least annually and whenever the vendor changes models.
+
+### Our vendor risk assessment process is overwhelmed with AI services no one told us about. What should we do?
+
+Start with discovery and triage: build an inventory of the AI services already in use from SSO, expense and browser or CASB data, then tier them so only the ones touching customer or sensitive data get the full review. Give people an approved list of company-account AI tools and a short intake form for new requests, as covered in our [shadow AI governance guide](/blog/shadow-ai-governance/).
 
 ### Should we send all 25 questions to every vendor?
 

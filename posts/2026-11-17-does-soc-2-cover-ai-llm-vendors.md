@@ -3,7 +3,7 @@ title: Does SOC 2 Cover AI and LLM Vendors?
 description: How SOC 2 treats AI and LLM vendors: subservice organizations, the carve-out method, CSOCs and CUECs, and the evidence auditors ask for in 2026.
 date: 2026-11-17
 tags: SOC 2, AI vendors, LLM
-updated: 2026-12-07
+updated: 2026-12-09
 keyword: soc 2 ai llm vendors
 takeaways: Yes: if your product sends customer data to an AI or LLM provider, that provider belongs in your SOC 2 story, usually as a subservice organization.|SOC 2 has no AI-specific criteria; the Trust Services Criteria apply to every component that processes customer data, including model APIs.|Most reports use the carve-out method, which names the LLM provider but excludes its controls from testing, so you must review the provider yourself.|Auditors ask for a vendor inventory, the provider's own assurance report, no-training and retention terms, key and access controls, and change management for prompts and models.|When you read a vendor's SOC 2 report, check whether its AI provider is carved out before treating the AI feature as covered.
 ---
@@ -68,6 +68,14 @@ Name each AI provider as a subservice organization, explain what data flows to i
 In a recent SOC 2 report I worked with, the auditor **specifically named the AI provider and stated it was carved out**. The report did not test the provider's controls. Two lessons follow. If you're the company being audited, the review of your AI provider is your job: the inventory, the annual review of its assurance report and the contract terms are what the auditor will sample. If you're a buyer reading a vendor's report, look for that carve-out line before you assume the vendor's AI feature is covered by its SOC 2.
 
 ## FAQ
+
+### What does SOC 2 compliance mean for AI image-generation vendors?
+
+It means a licensed CPA firm has tested the vendor's controls over the systems in its report scope, usually Security plus any optional criteria it chose, for the period covered; it does not certify the images or the model's outputs. Check that the scope includes the image models and the storage of your uploads and generated images, how long that data is kept, and whether the model provider is carved out.
+
+### How do you check whether an LLMOps platform passes security review, SOC 2 and GDPR?
+
+Ask for the platform's current SOC 2 Type 2 report and read its scope, exceptions and carved-out providers, then request its data processing agreement, sub-processor list and data residency options for GDPR. Confirm in writing whether your prompts and outputs are used for training and how long they are retained.
 
 ### Do we need our model provider's SOC 2 report?
 
