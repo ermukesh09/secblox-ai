@@ -147,7 +147,10 @@ def tracking_head():
     ga_js = f"'{ga}'" if ga else "null"
     configs = "".join(f"gtag('config','{i}');" for i in (ga, aw) if i)
     return f"""<script async src="https://www.googletagmanager.com/gtag/js?id={first}"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}
+<script>var sbxInt=null;try{{var sbxQ=/[?&]internal=([01])(&|$)/.exec(location.search);if(sbxQ){{if(sbxQ[1]==='1')localStorage.setItem('sbx_internal','1');else localStorage.removeItem('sbx_internal');}}sbxInt=localStorage.getItem('sbx_internal');
+if(sbxQ)document.addEventListener('DOMContentLoaded',function(){{var n=document.createElement('p');n.setAttribute('role','status');n.style.cssText='position:fixed;left:16px;right:16px;bottom:16px;z-index:999;margin:0 auto;max-width:460px;padding:14px 18px;border-radius:10px;background:#3ee6c4;color:#06121a;font-weight:600';n.textContent=sbxInt?'Your visits from this browser are no longer counted.':'Your visits from this browser are counted again.';document.body.appendChild(n);}});}}catch(e){{}}
+if(sbxInt)window['ga-disable-{ga}']=true;
+window.dataLayer=window.dataLayer||[];function gtag(){{if(!sbxInt)dataLayer.push(arguments);}}
 var SBX_EEA=['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
 gtag('consent','default',{{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:SBX_EEA,wait_for_update:500}});
 gtag('consent','default',{{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'}});
