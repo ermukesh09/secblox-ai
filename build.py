@@ -324,6 +324,7 @@ f'''<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}<span class="eyebrow"
 <li><a href="/blog/soc-2-type-1-vs-type-2/">SOC 2 Type 1 vs Type 2: which do you need?</a></li>
 <li><a href="/blog/how-long-does-soc-2-take/">How long SOC 2 takes</a></li>
 <li><a href="/blog/soc-2-trust-services-criteria/">The SOC 2 Trust Services Criteria explained</a></li>
+<li><a href="/blog/aws-soc-2-compliance/">AWS SOC 2 compliance: controls and evidence</a></li>
 <li><a href="/blog/continuous-soc-2-compliance/">Continuous SOC 2 compliance and easy renewals</a></li>
 <li><a href="/blog/soc-2-vs-iso-27001/">SOC 2 vs ISO 27001 for US and UK buyers</a></li>
 <li><a href="/soc-2-readiness-checklist/">Free SOC 2 readiness checklist and self-assessment</a></li></ul>
@@ -688,6 +689,7 @@ f'''<div class="page-hero"><div class="wrap">{{{{CRUMBS}}}}<span class="eyebrow"
 <li><a href="/blog/cloud-security-assessment-tools/">Cloud security assessment tools: free and paid options</a></li>
 <li><a href="/blog/cloud-security-assessment-cost/">Cloud security assessment cost (2026): price guide</a></li>
 <li><a href="/blog/aws-security-assessment/">AWS security assessment: checklist and process</a></li>
+<li><a href="/blog/aws-soc-2-compliance/">AWS SOC 2 compliance: what AWS covers and what you must prove</a></li>
 <li><a href="/blog/cloud-security-posture-management/">Cloud security posture management (CSPM) for startups</a></li>
 <li><a href="/blog/cloud-security-compliance/">Cloud security compliance for SaaS companies</a></li>
 <li><a href="/blog/cloud-security-architecture/">Cloud security architecture for SaaS startups</a></li></ul>

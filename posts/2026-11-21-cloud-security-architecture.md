@@ -68,7 +68,7 @@ Nearly every technical SOC 2 control is a by-product of this design:
 - **Availability** comes from backups, cross-region copies and restore tests.
 - **Confidentiality** comes from encryption and private networking.
 
-Instead of collecting evidence by screenshot, you can export it from the same services. If an audit is coming up, start with a [SOC 2 readiness assessment](/blog/soc-2-readiness-assessment/), and see how these controls line up with other frameworks in [cloud security compliance for SaaS](/blog/cloud-security-compliance/).
+Instead of collecting evidence by screenshot, you can export it from the same services; see [which AWS evidence a SOC 2 auditor asks for](/blog/aws-soc-2-compliance/). If an audit is coming up, start with a [SOC 2 readiness assessment](/blog/soc-2-readiness-assessment/), and see how these controls line up with other frameworks in [cloud security compliance for SaaS](/blog/cloud-security-compliance/).
 
 ## In practice
 

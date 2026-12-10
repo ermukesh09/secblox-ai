@@ -91,7 +91,7 @@ The last point matters most. A report nobody acts on doesn't change your risk.
 
 ## How does an AWS security assessment help with SOC 2?
 
-Most SOC 2 security criteria for a cloud-native company are implemented in AWS: logical access, change management, monitoring, encryption, backups and incident response. Fixing assessment findings closes the same gaps an auditor would find, and the AWS-native tools can produce continuous evidence. If SOC 2 is on your roadmap, run the assessment early — see [what a SOC 2 readiness assessment covers](/blog/soc-2-readiness-assessment/) and how to keep controls running with [continuous SOC 2 compliance](/blog/continuous-soc-2-compliance/).
+Most SOC 2 security criteria for a cloud-native company are implemented in AWS: logical access, change management, monitoring, encryption, backups and incident response. Fixing assessment findings closes the same gaps an auditor would find, and the AWS-native tools can produce continuous evidence. Our [AWS SOC 2 compliance guide](/blog/aws-soc-2-compliance/) shows which controls AWS covers and which you must prove. If SOC 2 is on your roadmap, run the assessment early — see [what a SOC 2 readiness assessment covers](/blog/soc-2-readiness-assessment/) and how to keep controls running with [continuous SOC 2 compliance](/blog/continuous-soc-2-compliance/).
 
 ## In practice
 
